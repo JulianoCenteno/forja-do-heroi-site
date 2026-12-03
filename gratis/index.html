@@ -30,9 +30,10 @@ h1 em{display:block;font-style:italic;font-size:44px;background:linear-gradient(
 .li+.li{border-top:1px solid rgba(120,170,255,.15)}
 .li img{width:42px;height:42px;object-fit:contain;flex:none}
 .li b{display:block;color:#fff;font-size:16px}.li span{color:#9fb3d8;font-size:14px}
-.shots{display:flex;gap:10px;overflow-x:auto;margin:20px -16px 0;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.shots::-webkit-scrollbar{display:none}
-.shots img{flex:0 0 46%;max-width:200px;border-radius:14px;border:1px solid rgba(255,210,110,.45);scroll-snap-align:start;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.vid{margin-top:22px;text-align:center}
+.vtag{display:inline-block;margin-bottom:10px;padding:6px 12px;border-radius:20px;background:rgba(255,200,60,.12);border:1px solid rgba(255,210,110,.6);color:#ffd34d;font-weight:800;font-size:13px;letter-spacing:.06em}
+.phone{width:72%;max-width:300px;margin:0 auto;border-radius:30px;padding:8px;background:#0b1024;border:2px solid rgba(255,210,110,.55);box-shadow:0 0 30px rgba(140,90,255,.35),0 14px 40px rgba(0,0,0,.6)}
+.phone video{display:block;width:100%;border-radius:22px;background:#000;aspect-ratio:390/844;object-fit:cover}
 .steps{counter-reset:s}
 .st{display:flex;gap:12px;align-items:flex-start;padding:7px 0}
 .st:before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffd34d;color:#2a1a00;font-weight:900}
@@ -51,13 +52,7 @@ h1 em{display:block;font-style:italic;font-size:44px;background:linear-gradient(
   <a class="cta" id="go" href="/app/?teste=1">🎁 COMEÇAR MEU TESTE GRÁTIS</a>
   <div class="trust"><span>✔ Sem cartão</span><span>✔ Liberado na hora</span><span>✔ Funciona no celular</span></div>
 
-  <div class="shots">
-    <img src="/img/v2/app-treinar.webp" alt="Tela de treino do app" loading="lazy">
-    <img src="/img/v2/app-heroi.webp" alt="Tela do herói" loading="lazy">
-    <img src="/img/v2/app-missoes.webp" alt="Missões diárias" loading="lazy">
-    <img src="/img/v2/app-chefes.webp" alt="Chefes" loading="lazy">
-    <img src="/img/v2/app-dungeon.webp" alt="Dungeon de 30 dias" loading="lazy">
-  </div>
+  <div class="vid"><span class="vtag">▶ VEJA O APP POR DENTRO</span><div class="phone"><video id="demo" src="/quiz/tour.mp4?v=3" poster="/quiz/tour-poster.webp?v=2" muted loop playsinline autoplay preload="auto"></video></div></div>
 
   <div class="card">
     <h2>O que você libera nas 24 horas</h2>
@@ -83,6 +78,7 @@ h1 em{display:block;font-style:italic;font-size:44px;background:linear-gradient(
 </div>
 <script>
 (function(){
+  var v=document.getElementById('demo');if(v){var pl=function(){v.play().catch(function(){})};pl();document.addEventListener('touchstart',pl,{once:true,passive:true})}
   var q=new URLSearchParams(location.search);
   var a=new URLSearchParams(q);a.set('teste','1');
   ['go','go2'].forEach(function(id){var e=document.getElementById(id);e.href='/app/?'+a.toString();e.addEventListener('click',function(){try{fbq('trackCustom','ExitTrialClick',{src:'pagina'})}catch(_){}})});
