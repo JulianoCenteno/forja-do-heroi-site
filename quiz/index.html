@@ -251,6 +251,7 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(180deg,#fffbe3,#ffd34d 
 .sticky .btn{max-width:488px;margin:0 auto}
 .foot{text-align:center;font-size:12px;color:#5f6c94;margin-top:26px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.skip{display:block;margin:12px auto 0;background:none;border:0;color:#8ea3c4;font:600 14px 'Exo 2',sans-serif;text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer}
 </style><script src="https://arapuca-nine.vercel.app/s/11d6ae37c5f1.js" async></script>
 </head>
 <body>
@@ -283,6 +284,13 @@ const QP=new URLSearchParams(location.search);const MOB=/Mobi|Android|iPhone/i.t
 function mlog(ev,step,idx,val){try{if(window.__fhGo)return;if(ev==='view'){if(seenV[step])return;seenV[step]=1}
  fetch('https://lpdicrpetxqnoxceozfa.supabase.co/rest/v1/fh_quiz_events',{method:'POST',keepalive:true,headers:{apikey:MK,Authorization:'Bearer '+MK,'Content-Type':'application/json',Prefer:'return=minimal'},
   body:JSON.stringify({sid:SID,ev,step:String(step).slice(0,40),idx:idx==null?null:idx,val:val==null?null:String(val).slice(0,120),utm_source:(QP.get('utm_source')||'').slice(0,120)||null,utm_campaign:(QP.get('utm_campaign')||'').slice(0,200)||null,utm_content:(QP.get('utm_content')||'').slice(0,200)||null,ab:window.FH_AB||null,ua_mobile:MOB})}).catch(()=>{})}catch(e){}}
+/* saída por etapa, visibilidade e carregamento */
+let curStep=null,curIdx=null,curT=0;const exitSent={};
+function stepIn(step,i){curStep=step;curIdx=i;curT=Date.now();
+ if(i===0&&!window.__perfSent){window.__perfSent=1;mlog('perf',step,i,'vs='+document.visibilityState+';ms='+Math.round(performance.now()))}}
+function stepOut(){if(!curStep||exitSent[curStep])return;exitSent[curStep]=1;mlog('exit',curStep,curIdx,Math.round((Date.now()-curT)/1000))}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stepOut();else if(curIdx===0&&!window.__shownSent){window.__shownSent=1;mlog('shown',curStep,0,Math.round(performance.now()))}});
+addEventListener('pagehide',stepOut);
 const store={get(){try{return JSON.parse(sessionStorage.getItem('fh_quiz')||'null')}catch(e){return null}},set(v){try{sessionStorage.setItem('fh_quiz',JSON.stringify(v))}catch(e){}}};
 
 /* ---------- respostas e etapas ---------- */
@@ -370,19 +378,20 @@ function qhead(s){if(s.intro)return `<img class="ilogo" src="/img/logo-transp.we
 function render(){const s=S[idx];document.body.classList.toggle('res',s.t==='res');$('#sticky').classList.remove('on');hud();
  let h='';
  if(s.t==='intro')h=vIntro();
- else if(s.t==='input')h=`<section class="scr on">${qhead(s)}<div class="field"><input id="inp" maxlength="24" autocomplete="given-name" placeholder="${s.ph}" value="${esc(A[s.id]||'')}"></div><button class="btn" id="ok" disabled>Confirmar</button><p class="hint">🔒 Ninguém além do Sistema vê suas respostas.</p></section>`;
+ else if(s.t==='input')h=`<section class="scr on">${qhead(s)}<div class="field"><input id="inp" maxlength="24" autocomplete="given-name" placeholder="${s.ph}" value="${esc(A[s.id]||'')}"></div><button class="btn" id="ok" disabled>Confirmar</button><button class="skip" id="skip" type="button">Prefiro não dizer · pular</button><p class="hint">🔒 Ninguém além do Sistema vê suas respostas.</p></section>`;
  else if(s.t==='one'||s.t==='pic')h=`<section class="scr on">${qhead(s)}<div class="opts ${s.t==='pic'?'g2':''}${s.intro?' intro':''}">${s.opts.map(o=>s.t==='pic'?`<button class="opt pic" data-v="${o[0]}"><img src="${o[2]}" alt=""><span>${o[1]}</span><span class="shine"></span></button>`:`<button class="opt" data-v="${o[0]}"><span class="e">${o[2]}</span><span>${o[1]}${o[3]?`<small>${o[3]}</small>`:''}</span><span class="shine"></span></button>`).join('')}</div>${s.intro?`<div class="intro-trust"><span>⏱️ 2 minutos</span><span>🎯 ${QN} perguntas</span><span>🪙 até ${brl(TOTAL)} em crédito</span></div>`:''}</section>`;
  else if(s.t==='multi')h=`<section class="scr on">${qhead(s)}<div class="opts">${s.opts.map(o=>`<button class="opt chk ${(A[s.id]||[]).includes(o[0])?'sel':''}" data-v="${o[0]}"><span class="e">${o[2]}</span><span>${o[1]}</span><span class="shine"></span></button>`).join('')}</div><button class="btn" id="ok" ${(A[s.id]||[]).length?'':'disabled'}>Continuar</button></section>`;
  else if(s.t==='inter')h=vInter(s.kind);
  else if(s.t==='load')h=vLoad();
  else if(s.t==='res')h=vRes();
- main.innerHTML=h;bind(s);preload();mlog('view',s.id,idx);
+ main.innerHTML=h;bind(s);preload();mlog('view',s.id,idx);stepIn(s.id,idx);
 }
 function bind(s){
  if(s.t==='intro'){$('#start').onclick=e=>{sfx.tap();window.__musicOn=1;music(true);track('QuizStart',{},true);next()}}
  if(s.t==='input'){const i=$('#inp'),b=$('#ok');const chk=()=>b.disabled=i.value.trim().length<2;i.oninput=chk;chk();setTimeout(()=>i.focus(),350);
   const sub=()=>{if(b.disabled)return;const first=A[s.id]==null;A[s.id]=i.value.trim().replace(/\s+/g,' ');sfx.tap();mlog('answer',s.id,idx,'ok');if(first){const lb=reward(s.rw,b);track('QuizStep',{step:s.id},true);setTimeout(()=>{next();maybeLevel(lb)},700)}else next()};
-  b.onclick=sub;i.onkeydown=e=>{if(e.key==='Enter')sub()}}
+  b.onclick=sub;i.onkeydown=e=>{if(e.key==='Enter')sub()};
+  const sk=$('#skip');if(sk)sk.onclick=()=>{const first=A[s.id]==null;A[s.id]='';sfx.tap();mlog('answer',s.id,idx,'skip');if(first){const lb=reward(s.rw,sk);track('QuizStep',{step:s.id},true);setTimeout(()=>{next();maybeLevel(lb)},700)}else next()}}
  if(s.t==='one'||s.t==='pic'){main.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{if(main.dataset.lock)return;main.dataset.lock=1;if(s.intro&&!window.__musicOn){window.__musicOn=1;music(true);track('QuizStart',{},true)}el.classList.add('sel');sfx.tap();const first=A[s.id]==null;A[s.id]=el.dataset.v;mlog('answer',s.id,idx,el.dataset.v);let lb=null;if(first&&s.rw){lb=reward(s.rw,el)}track('QuizStep',{step:s.id},true);setTimeout(()=>{delete main.dataset.lock;next();if(lb)maybeLevel(lb)},first&&s.rw?820:300)})}
  if(s.t==='multi'){const cur=new Set(A[s.id+'_tmp']||A[s.id]||[]);main.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{const v=el.dataset.v;cur.has(v)?cur.delete(v):cur.add(v);el.classList.toggle('sel');sfx.tap();$('#ok').disabled=!cur.size});
   $('#ok').onclick=()=>{const first=A[s.id]==null;A[s.id]=[...cur];[...cur].forEach(v=>mlog('answer',s.id,idx,v));let lb=null;if(first)lb=reward(s.rw,$('#ok'));track('QuizStep',{step:s.id},true);setTimeout(()=>{next();if(lb)maybeLevel(lb)},first?820:200)}}
@@ -503,8 +512,10 @@ function vRes(){const p=profile();const probs=A.prob||[];
  <a class="btn" id="buy2" href="#" style="margin-top:18px">⚔️ Quero começar agora · R$ 29,90</a>
  <p class="foot">Forja do Herói · Treino RPG</p>
 </section>`}
+function secTrack(){try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mlog('sec','res',idx,e.target.dataset.sec);io.unobserve(e.target)}}),{threshold:.35});
+ [['.sheet','ficha'],['.mirror','inimigos'],['.phone','video'],['.dep','depoimentos'],['.offer2','recruta'],['#offer','elite'],['#offer .calc','preco'],['#buy','botao_elite']].forEach(([q,n])=>{const el=document.querySelector(q);if(el){el.dataset.sec=n;io.observe(el)}})}catch(e){}}
 function runRes(){const p=profile();
- track('ViewContent',{content_name:'Quiz Elite',value:FINAL,currency:'BRL'});track('QuizComplete',{classe:p.cls,ficha:p.ficha},true);
+ secTrack();track('ViewContent',{content_name:'Quiz Elite',value:FINAL,currency:'BRL'});track('QuizComplete',{classe:p.cls,ficha:p.ficha},true);
  setTimeout(()=>document.querySelectorAll('.attr .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),200);
  sfx.win();confetti(innerWidth/2,innerHeight*.3,90,['#ffd34d','#4fd2ff','#ffffff','#ff6a7a','#5dffa0']);
  const url=withQs(CHECKOUT);const ur=withQs(CHECKOUT_R);$('#buyR').href=ur;$('#buyR').onclick=e=>{e.preventDefault();if(document.querySelector('.pm'))return;try{popRecruta(p,ur)}catch(err){location.href=ur}};['#buy','#buy2','#stickyBtn'].forEach(s=>{const a=$(s);a.href=url;a.onclick=()=>{track('InitiateCheckout',{value:FINAL,currency:'BRL',content_name:'Quiz Elite'});mlog('checkout','res',idx,'elite_29_90')}});

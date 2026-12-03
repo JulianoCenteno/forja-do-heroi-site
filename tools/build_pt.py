@@ -149,6 +149,7 @@ TU = [
     ("q:()=>'Quantas horas você dorme por noite?'", "q:()=>'Quantas horas dormes por noite?'"),
     ("', se o Sistema te entregar um plano pronto, feito para você, você aceita a missão?'", "', se o Sistema te entregar um plano pronto, feito para ti, aceitas a missão?'"),
     ("'O Sistema vai te cobrar todo dia'", "'O Sistema vai puxar por ti todos os dias'"),
+    ('Prefiro não dizer · pular', 'Prefiro não dizer · saltar'),
     ('🔒 Ninguém além do Sistema vê suas respostas.', '🔒 Só o Sistema vê as tuas respostas.'),
     # ecrã de entrada
     ('<h1>Descubra sua <em>classe de herói</em></h1>', '<h1>Descobre a tua <em>classe de herói</em></h1>'),

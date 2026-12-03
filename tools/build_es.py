@@ -100,7 +100,8 @@ T = [
     ("'<small>DE CRÉDITO</small>'", "'<small>DE CRÉDITO</small>'"),
     ("<small>NÍVEL '", "<small>NIVEL '"),
     ('PERGUNTA ${answered()+1} DE ${QN} · vale <b style="color:#ffd767">${brl(s.rw/100)} de crédito</b>', 'PREGUNTA ${answered()+1} DE ${QN} · vale <b style="color:#ffd767">${brl(s.rw/100)} de crédito</b>'),
-    ('id="ok" disabled>Confirmar</button><p class="hint">🔒 Ninguém além do Sistema vê suas respostas.</p>', 'id="ok" disabled>Confirmar</button><p class="hint">🔒 Nadie más que el Sistema ve tus respuestas.</p>'),
+    ('id="skip" type="button">Prefiro não dizer · pular</button>', 'id="skip" type="button">Prefiero no decirlo · saltar</button>'),
+    ('id="ok" disabled>Confirmar</button><button class="skip" id="skip" type="button">Prefiero no decirlo · saltar</button><p class="hint">🔒 Ninguém além do Sistema vê suas respostas.</p>', 'id="ok" disabled>Confirmar</button><button class="skip" id="skip" type="button">Prefiero no decirlo · saltar</button><p class="hint">🔒 Nadie más que el Sistema ve tus respuestas.</p>'),
     ('<span>⏱️ 2 minutos</span><span>🎯 ${QN} perguntas</span><span>🪙 até ${brl(TOTAL)} em crédito</span>', '<span>⏱️ 2 minutos</span><span>🎯 ${QN} preguntas</span><span>🪙 hasta ${brl(TOTAL)} en crédito</span>'),
     ("'disabled'}>Continuar</button>", "'disabled'}>Continuar</button>"),
     # ---- intro ----
