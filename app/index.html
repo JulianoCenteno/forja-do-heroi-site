@@ -636,6 +636,17 @@ body{background:radial-gradient(900px 600px at 50% -120px,#13224a 0%,transparent
 .compose textarea{background:rgba(10,22,48,.9);border:1px solid rgba(110,170,240,.45);border-radius:10px;font-style:italic;min-height:84px}
 .tvprev{position:relative;margin-top:10px;display:inline-block}.tvprev img{display:block;max-width:160px;max-height:160px;border-radius:10px;border:1px solid rgba(160,190,230,.5)}
 .tvprev .x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:1px solid #fff;background:#c0303a;color:#fff;font-weight:800}
+.xm-ban{position:relative;margin:2px -12px 0;overflow:hidden;border-bottom:1.5px solid rgba(255,120,120,.6);min-height:120px;background:radial-gradient(80% 120% at 50% 0,#5a1020,#140812)}
+.xm-ban img{display:block;width:100%;aspect-ratio:3/1;object-fit:cover}
+.xm-ban .t{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;text-align:center;background:linear-gradient(transparent,rgba(10,4,8,.92))}
+.xm-ban h1{font:900 italic 30px/1 'Exo 2',Jost,sans-serif;letter-spacing:.05em;background:linear-gradient(180deg,#fff,#ffd6d6 40%,#ff4d5e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+.xm-ban p{font:700 13px Jost;color:#ffe0a8;margin-top:3px;letter-spacing:.05em}
+.xm-bal{display:flex;justify-content:space-between;align-items:center}
+.xm-n{font:900 italic 30px 'Exo 2',Jost,sans-serif;color:#bfe9ff;text-shadow:0 0 14px rgba(140,220,255,.7)}
+.brow.xm{border-color:rgba(255,120,120,.6);background:radial-gradient(50% 140% at 100% 0,rgba(255,60,80,.22),transparent 70%),linear-gradient(180deg,#1a0d18,#0d0a16)}
+.brow.xl img{filter:brightness(0) drop-shadow(0 0 6px rgba(255,80,80,.8))}
+.xm-teaser{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:12px;border-radius:14px;border:1.5px solid rgba(255,110,110,.7);background:linear-gradient(90deg,rgba(120,10,30,.7),rgba(20,10,30,.9));color:#fff;text-align:left;box-shadow:0 0 18px rgba(255,60,80,.3)}
+.xm-teaser>span:first-child{font-size:30px}.xm-teaser div{flex:1}.xm-teaser b{display:block;font:800 15px Jost}.xm-teaser small{color:#ffd0c8;font-size:12.5px}.xm-teaser>span:last-child{font-size:24px;color:#ff9a9a}
 .gban{position:relative;margin:2px -12px 0;overflow:hidden;border-bottom:1.5px solid rgba(255,210,110,.6)}
 .gban img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
 .gban .t{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;text-align:center;background:linear-gradient(transparent,rgba(3,5,12,.92))}
@@ -1390,12 +1401,23 @@ const ICONS=[
   {id:'rainha',n:'Rainha Guerreira',r:'r',p:700},
   {id:'esparta',n:'Elmo Espartano',r:'l',lvl:10},
   {id:'titan',n:'Deus do Ferro',r:'l',lvl:30},
+  {id:'xm_gorro',n:'Gorro do Caçador',r:'c',px:100,xm:1},
+  {id:'xm_sino',n:'Sino de Guerra',r:'c',px:120,xm:1},
+  {id:'xm_presente',n:'Presente Mímico',r:'c',px:150,xm:1},
+  {id:'xm_rena',n:'Rena de Ferro',r:'r',px:300,xm:1},
+  {id:'xm_cristal',n:'Cristal de Gelo',r:'r',px:300,xm:1},
+  {id:'xm_estrela',n:'Estrela do Norte',r:'r',px:320,xm:1},
+  {id:'xm_lobo',n:'Lobo do Inverno',r:'r',px:350,xm:1},
+  {id:'xm_krampus',n:'Máscara do Krampus',r:'r',px:450,xm:1},
+  {id:'xm_arvore',n:'Árvore de Cristal',r:'r',px:450,xm:1},
+  {id:'xm_dragao',n:'Dragão de Gelo',r:'l',px:600,xm:1},
+  {id:'xm_noel',n:'Noel Lendário',r:'l',xm:1,boss:1},
 ];
 const ICON_FOTO=1000;
 const ICR={c:['Comum','#9fb4d8'],r:['Raro','#c77dff'],l:['Lendário','#ffc65a']};
-function iconSrc(id){return id==='foto'?(S.iconFoto||''):'/img/icones/'+id+'.webp'}
+function iconSrc(id){return id==='foto'?(S.iconFoto||''):/^xm_/.test(id)?XMA()+id+'.webp':'/img/icones/'+id+'.webp'}
 function iconOwned(it){return it.lvl?levelInfo().L>=it.lvl:(S.icons||[]).includes(it.id)}
-function myFace(){if(S.icon==='foto'&&S.iconFoto)return S.iconFoto;if(S.icon&&ICONS.some(i=>i.id===S.icon)){const it=ICONS.find(i=>i.id===S.icon);if(iconOwned(it))return location.origin+iconSrc(S.icon)}return S.avatar||''}
+function myFace(){if(S.icon==='foto'&&S.iconFoto)return S.iconFoto;if(S.icon&&ICONS.some(i=>i.id===S.icon)){const it=ICONS.find(i=>i.id===S.icon);if(iconOwned(it))return /^https?:/.test(iconSrc(S.icon))?iconSrc(S.icon):location.origin+iconSrc(S.icon)}return S.avatar||''}
 function viewIcons(){
   const g=gold(),L=levelInfo().L;
   const card=(it)=>{const own=iconOwned(it),use=S.icon===it.id,[rn,rc]=ICR[it.r];
@@ -1406,7 +1428,7 @@ function viewIcons(){
     (!fotoOwn?`<button class="btn sm" ${g<ICON_FOTO?'disabled':''} data-a="iconBuy" data-id="foto">🪙 ${ICON_FOTO}</button>`:S.icon==='foto'&&S.iconFoto?`<button class="btn sm ghost" data-a="iconPhoto">Trocar foto</button>`:`<button class="btn sm" data-a="${S.iconFoto?'iconUse':'iconPhoto'}" data-id="foto">${S.iconFoto?'Usar':'Enviar foto'}</button>`)+`</div>`;
   return `<h2 style="font-size:17px;margin-top:18px">Ícones de perfil</h2>
   <p class="muted" style="font-size:13px;margin:-4px 0 10px">Aparecem no seu Status, na Taverna e no ranking. Os lendários se desbloqueiam subindo de nível.</p>
-  <div class="ic-grid">${ICONS.map(card).join('')}${foto}</div>
+  <div class="ic-grid">${ICONS.filter(i=>!i.xm||(S.icons||[]).includes(i.id)).map(card).join('')}${foto}</div>
   ${S.icon?'<button class="btn ghost full sm" style="margin-top:10px" data-a="iconUse" data-id="">Voltar para o rosto da minha classe</button>':''}`;
 }
 function iconBuy(id){
@@ -1732,7 +1754,7 @@ function revalidateToday(){
     if(!mtPlan(k,d).items.every(mtItemDone)){const rw=(pr.rw&&pr.rw[d])||mtBonus();delete pr.done[d];pr.day=d;S.bonusXP-=rw.xp;S.goldBonus-=rw.gold;toast('↩️','Dia do mestre desfeito','As séries do treino do mestre foram apagadas')}}}
   for(const [d,dt] of Object.entries(S.dg.done)){
     if(dt!==ymd())continue;const day=dgDay(+d);
-    if(!day.items.every(dgItemDone)){delete S.dg.done[d];S.bonusXP-=120+(+d)*8;S.goldBonus-=40;toast('↩️','Dia da Dungeon desfeito','Dia '+d+': as séries do dia foram apagadas')}
+    if(!day.items.every(dgItemDone)){delete S.dg.done[d];S.bonusXP-=120+(+d)*8;S.goldBonus-=40;try{xmUnearn('dg:'+d)}catch(_){};toast('↩️','Dia da Dungeon desfeito','Dia '+d+': as séries do dia foram apagadas')}
   }
   if(S.ab&&S.ab.done)for(const [d,dt] of Object.entries(S.ab.done)){
     if(dt!==ymd())continue;
@@ -2232,6 +2254,63 @@ function elitePromo(){
   return `<button class="promo" data-a="elite"><img src="${ART.keyart}" alt=""><span class="promo-t"><span class="crown">👑 CAÇADOR ELITE</span><b>Dungeon de 30 dias, ranking e muito mais</b><small>Toque para ver o que você libera</small></span></button>`;
 }
 
+/* ================== EVENTO DE NATAL (até 25/12) ================== */
+const XM={from:'2026-12-03',to:'2026-12-25'};
+const XMA=()=>FH_URL+'/storage/v1/object/public/fh/art/natal/';
+const XM_G={E:10,D:15,C:20,B:30,A:40,S:60};
+function xmOn(){if(document.documentElement.lang==='es')return false;const t=ymd();return t>=XM.from&&t<=XM.to}
+function xmS(){S.xmas=S.xmas||{earn:{},spent:0};S.xmas.earn=S.xmas.earn||{};S.xmas.spent=S.xmas.spent||0;return S.xmas}
+function xmFlocos(){if(!xmOn())return 0;const x=xmS();return Math.max(0,Object.values(x.earn).reduce((a,b)=>a+(+b||0),0)-x.spent)}
+function xmTotal(){const x=xmS();return Object.values(x.earn).reduce((a,b)=>a+(+b||0),0)}
+function xmEarn(key,amt,why){if(!xmOn()||!amt)return;const x=xmS();if(x.earn[key])return;x.earn[key]=amt;save();setTimeout(()=>toast('❄️','+'+amt+' Flocos de Gelo',why||'Evento de Natal'),1300)}
+function xmUnearn(key){const x=xmS();if(x.earn[key])delete x.earn[key]}
+function xmLeft(){const [y,m,d]=XM.to.split('-').map(Number);const end=new Date(y,m-1,d,23,59,59).getTime();const ms=Math.max(0,end-Date.now());const dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5);return dd>0?`${dd} dia${dd>1?'s':''} e ${hh}h`:`${hh}h`}
+function xmLog(){return S.log.filter(e=>e.d>=XM.from&&e.d<=XM.to)}
+function xmReps(L,re){return L.filter(e=>re.test(e.ex||'')).reduce((a,e)=>a+(+e.r||0),0)}
+function xmPRs(){const best={},prior={};S.log.forEach(e=>{if(!e.kg||e.ex==='corrida'||e.d>XM.to)return;const o=e.d<XM.from?prior:best;o[e.ex]=Math.max(o[e.ex]||0,+e.kg||0)});return Object.keys(best).filter(k=>prior[k]>0&&best[k]>prior[k]).length}
+const XBOSS=[
+ {id:'boneco',n:'Boneco de Neve Colossal',d:'Some 300 agachamentos até o Natal',g:300,u:'agachamentos',f:L=>xmReps(L,/^agach|^pistol/),rw:60},
+ {id:'elfo',n:'Elfo Sabotador',d:'Some 200 flexões até o Natal',g:200,u:'flexões',f:L=>xmReps(L,/^flexao/),rw:60},
+ {id:'rena',n:'Rena Sombria',d:'Treine em 10 dias diferentes até o Natal',g:10,u:'dias',f:L=>new Set(L.map(e=>e.d)).size,rw:80},
+ {id:'krampus',n:'Krampus de Ferro',d:'Bata 3 recordes de carga até o Natal',g:3,u:'recordes',f:()=>xmPRs(),rw:100},
+ {id:'noel',n:'Noel Corrompido',d:'Chefe final: some 1.500 repetições no evento',g:1500,u:'reps',f:L=>xmReps(L,/^(?!corrida)/),rw:150,final:1}];
+function xmDead(id){return !!xmS().earn['xb:'+id]}
+function xmFinalOpen(){return XBOSS.filter(b=>!b.final).every(b=>xmDead(b.id))}
+function xmClaim(id){const b=XBOSS.find(x=>x.id===id);if(!b||!xmOn()||xmDead(id))return;if(b.final&&!xmFinalOpen())return;const p=b.f(xmLog());if(p<b.g)return;
+  try{sfx('boss')}catch(_){}
+  xmEarn('xb:'+id,b.rw,b.n+' derrotado!');
+  if(b.final){S.icons=S.icons||[];if(!S.icons.includes('xm_noel'))S.icons.push('xm_noel');if(!S.titles.includes('Lenda do Natal'))S.titles.push('Lenda do Natal');save();
+    setTimeout(()=>openModal(`<div style="text-align:center"><span class="tag">[ SISTEMA ] · NATAL</span><img src="${XMA()}xm_noel.webp" alt="" style="width:150px;height:150px;margin:12px auto;display:block"><h3 class="tn-h">Você salvou o Natal!</h3><p class="muted">Ganhou o ícone lendário <b style="color:#ffd84a">Noel Lendário</b> e o título <b style="color:#ffd84a">“Lenda do Natal”</b>.</p><button class="btn gold full" style="margin-top:12px" data-a="close">🎄 Incrível!</button></div>`,true),600)}
+  else toast('⚔️',b.n+' derrotado!','+'+b.rw+' Flocos de Gelo');
+  render()}
+function xmBuy(id){const it=ICONS.find(i=>i.id===id);if(!it||!it.xm||it.boss||!xmOn())return;S.icons=S.icons||[];if(S.icons.includes(id))return;if(xmFlocos()<it.px)return toast('❄️','Flocos insuficientes','Faltam '+(it.px-xmFlocos())+' flocos');
+  xmS().spent+=it.px;S.icons.push(id);S.icon=id;save();try{sfx('coin')}catch(_){}toast('🎁','Ícone de Natal equipado!',it.n);heroPush();render()}
+function viewNatal(){
+  const on=xmOn(),fl=xmFlocos(),L=xmLog();
+  const head=`<div class="xm-ban"><img src="${XMA()}xm_banner.webp" alt="Evento de Natal" onerror="this.style.display='none'"><div class="t"><h1>NATAL DO HERÓI</h1><p>${on?'⏳ Termina em '+xmLeft():'Evento encerrado'}</p></div></div>`;
+  if(!on){const mine=ICONS.filter(i=>i.xm&&(S.icons||[]).includes(i.id));
+    return backMais()+head+`<div class="pv gpad mt12" style="text-align:center"><h3 class="gh">O evento de Natal acabou</h3><p class="muted">${xmTotal()?'Você juntou '+xmTotal()+' flocos neste Natal.':'Fique de olho: novos eventos chegam em breve.'} ${mine.length?'Seus ícones de Natal continuam com você na Loja do Ferreiro.':''}</p></div>`}
+  const mons=XBOSS.map(b=>{const p=Math.min(b.f(L),b.g),dead=xmDead(b.id),lock=b.final&&!xmFinalOpen(),hp=Math.round((1-p/b.g)*100);
+    return `<div class="brow xm ${dead?'dead':''} ${lock?'xl':''}"><img src="${XMA()}xb_${b.id}.webp" alt="${esc(b.n)}"><div class="bx">
+      <div class="bn"><span>${lock?'???':esc(b.n)}</span>${dead?'<span class="slain">DERROTADO</span>':''}</div>
+      <div class="bd">${lock?'🔒 Derrote os outros 4 monstros para revelar o chefe final':esc(b.d)}</div>
+      ${lock?'':`<div class="hb"><i style="width:${dead?0:hp}%"></i></div><div class="hp"><span>${dead?'Vencido':fmt(p)+' / '+fmt(b.g)+' '+b.u}</span><span>❄️ ${b.rw}${b.final?' + 👑':''}</span></div>`}
+      ${!dead&&!lock&&p>=b.g?`<button class="btn gold sm" style="margin-top:6px" data-a="xmClaim" data-id="${b.id}">⚔️ Derrotar e pegar ❄️ ${b.rw}</button>`:''}</div></div>`}).join('');
+  const shop=ICONS.filter(i=>i.xm).map(it=>{const own=(S.icons||[]).includes(it.id),use=S.icon===it.id,[rn,rc]=ICR[it.r];
+    const btn=use?'<span class="done-tag">EM USO</span>':own?`<button class="btn sm" data-a="iconUse" data-id="${it.id}">Usar</button>`:it.boss?'<span class="ic-lock">👑 Chefe final</span>':`<button class="btn sm" ${fl<it.px?'disabled':''} data-a="xmBuy" data-id="${it.id}">❄️ ${it.px}</button>`;
+    return `<div class="ic-card r-${it.r}${use?' on':''}"><div class="ic-img${own?'':' locked'}"><img src="${iconSrc(it.id)}" alt="" loading="lazy"></div><div class="ic-n">${esc(it.n)}</div><div class="ic-r" style="color:${rc}">${rn} · Natal</div>${btn}</div>`}).join('');
+  return backMais()+head+`
+  <div class="pv gpad gg mt12 xm-bal"><div><div class="gsm">SEUS FLOCOS DE GELO</div><b class="xm-n">❄️ ${fmt(fl)}</b></div><div class="muted" style="font-size:12.5px;text-align:right">Só valem até 25/12.<br>Depois somem!</div></div>
+  <div class="pv gpad mt12"><h3 class="gh" style="margin-top:0">Como ganhar flocos</h3>
+   <ul class="tn-list"><li><b>Contratos da Guilda:</b> rank E 10 · D 15 · C 20 · B 30 · A 40 · S 60</li><li><b>Dungeon:</b> 8 flocos por dia concluído (Abismo também)</li><li><b>Monstros de Natal:</b> de 60 a 150 flocos cada</li></ul></div>
+  <h2 style="font-size:17px;margin-top:18px">🎄 Monstros de Natal</h2>
+  <p class="muted" style="font-size:13px;margin:-4px 0 6px">Contam tudo o que você treinar até o Natal. Ficam fortes de propósito.</p>
+  ${mons}
+  <h2 style="font-size:17px;margin-top:18px">🎁 Loja de Natal</h2>
+  <p class="muted" style="font-size:13px;margin:-4px 0 10px">Ícones de perfil exclusivos. Depois do dia 25 nunca mais voltam, mas quem pegou fica com eles.</p>
+  <div class="ic-grid">${shop}</div>`;
+}
+
 /* ================== GUILDA ================== */
 const GA=()=>FH_URL+'/storage/v1/object/public/fh/art/guilda/';
 const G_RANKS=[['E',0],['D',150],['C',400],['B',900],['A',1800],['S',3500]];
@@ -2338,7 +2417,7 @@ function gJoin(){const L=levelInfo().L;if(L<3)return toast('🔒','Precisa ser n
   openModal(`<div style="text-align:center"><span class="tag">[ SISTEMA ]</span><div style="font-size:54px;margin:8px 0">📜</div><h3 class="gh">Bem-vindo à Guilda, ${esc(nm)}!</h3><p class="muted" style="margin-top:6px">Seu rank inicial é <b style="color:#ffd84a">E</b>. Cumpra contratos do Quadro para ganhar selos e subir até o rank <b style="color:#ffd84a">S</b>.</p><button class="btn gold full" style="margin-top:12px" data-a="close">⚔️ Ver o salão</button></div>`,true)}
 function gTake(id){const wk=gTargets();if(wk.active.filter(x=>!wk.done[x]).length>=2||wk.active.includes(id))return;wk.active.push(id);save();toast('📌','Contrato aceito','Boa caçada!');gRefreshBoard()}
 function gDeliver(id){const wk=gTargets(),m=gMissions().find(x=>x.id===id);if(!m||wk.done[id]||m.p<m.g)return;
-  const before=gRank(S.guild.selos||0)[0];wk.done[id]=ymd();S.guild.selos=(S.guild.selos||0)+m.s;S.bonusXP+=m.x;save();try{sfx('allquests')}catch(e){}
+  const before=gRank(S.guild.selos||0)[0];wk.done[id]=ymd();S.guild.selos=(S.guild.selos||0)+m.s;S.bonusXP+=m.x;xmEarn('g:'+wk.id+':'+id,XM_G[m.rk],'Contrato “'+m.t+'”');save();try{sfx('allquests')}catch(e){}
   const after=gRank(S.guild.selos)[0];toast('🏅',`+${m.s} selos · +${m.x} XP`,'Contrato “'+m.t+'” entregue');
   if(after!==before)setTimeout(()=>openModal(`<div style="text-align:center"><span class="tag">[ SISTEMA ] · GUILDA</span><div class="grank" style="font-size:64px;margin:12px 0">${after}</div><h3 class="gh">Você subiu para o rank ${after}!</h3><p class="muted">Novos contratos liberados no Quadro da Guilda.</p><button class="btn gold full" style="margin-top:12px" data-a="close">⚔️ Continuar</button></div>`,true),400);
   else gRefreshBoard();render()}
@@ -2372,7 +2451,7 @@ function dgComplete(){
   const d=dgCurrent();const day=dgDay(d);
   if(!dgAvailable(d)||!day.items.every(dgItemDone)) return;
   const prev=levelInfo().L;const xp=120+d*8;
-  S.dg.done[d]=ymd();S.bonusXP+=xp;S.goldBonus+=40;
+  S.dg.done[d]=ymd();S.bonusXP+=xp;S.goldBonus+=40;xmEarn('dg:'+d,8,'Dia '+d+' da Dungeon');
   if(d===10||d===20){const r=d===10?'Guardião das Ruínas':'Senhor do Abismo';if(!S.titles.includes(r)){S.titles.push(r);setTimeout(()=>toast('🏆','Relíquia conquistada!','Título “'+r+'”'),900)}}
   sfx(d===30?'dungeonfinal':'dungeon');toast('🗺️','Dia '+d+' da Dungeon concluído!','+'+xp+' XP · +40 ouro');
   if(d===30){S.bonusXP+=1000;if(!S.titles.includes('Conquistador da Dungeon'))S.titles.push('Conquistador da Dungeon');toast('👑','DUNGEON CONQUISTADA!','+1.000 XP e o título “Conquistador da Dungeon”')}
@@ -2745,7 +2824,7 @@ function render(){
   ensureQuests();
   $('#nav').hidden=false;
   document.body.classList.toggle('m2',m2On());
-  const views={mestres:viewMestres,corrida:viewCorrida,heroi:viewHero,treinar:viewTrain,dungeon:viewDungeon,missoes:viewQuests,chefes:viewBosses,taverna:viewTaverna,guilda:viewGuilda,mais:viewMais,loja:viewShop,diario:viewLog,temporada:viewSeason,progressao:viewProgress,planilha:viewSheet,alquimia:viewAlquimia};
+  const views={mestres:viewMestres,corrida:viewCorrida,heroi:viewHero,treinar:viewTrain,dungeon:viewDungeon,missoes:viewQuests,chefes:viewBosses,taverna:viewTaverna,guilda:viewGuilda,natal:viewNatal,mais:viewMais,loja:viewShop,diario:viewLog,temporada:viewSeason,progressao:viewProgress,planilha:viewSheet,alquimia:viewAlquimia};
   $('#app').classList.toggle('z',['heroi','treinar','dungeon','missoes','chefes','taverna','guilda','mais'].includes(tab));
   emgTick();
   $('#app').innerHTML=topBar()+trialBar()+(['heroi','treinar','missoes'].includes(tab)?sysAlerts():'')+(tab==='heroi'?installBanner():'')+(MUS.tracks[tab]?musicBtn():'')+views[tab]()+(tab==='mais'?'':`<div class="sync" id="sync">${syncLabel()}</div>`);
@@ -2815,7 +2894,7 @@ function renderNav(){
   const qReady=S.q.ids.some(id=>{const q=QUESTS.find(x=>x.id===id);return q&&!S.q.claimed.includes(id)&&q.f(es)>=q.goal});
   const items=[['heroi','Herói'],['treinar','Treinar'],['dungeon','Dungeon'],['missoes','Missões'],['chefes','Chefes'],['taverna','Taverna'],['mais','Mais']];
   const gR=gReady();
-  const navTab=['loja','diario','temporada','progressao','planilha','alquimia','guilda'].includes(tab)?'mais':tab;
+  const navTab=['loja','diario','temporada','progressao','planilha','alquimia','guilda','natal'].includes(tab)?'mais':tab;
   $('#nav').innerHTML='<div class="in">'+items.map(([k,n])=>`<button class="${navTab===k?'on':''}" data-tab="${k}"><img src="${m2On()?M2+'nav_'+k+'.webp':UI+'nav-'+k+'.webp'}" ${m2On()?`onerror="this.onerror=null;this.src='${UI}nav-${k}.webp'"`:''} alt="">${n}${k==='missoes'&&qReady?'<span class="dot"></span>':''}${k==='dungeon'&&!isElite()?'<span class="lockdot">🔒</span>':''}${k==='mais'&&gR?'<span class="dot"></span>':''}</button>`).join('')+'</div>';
 }
 
@@ -2934,7 +3013,7 @@ function viewQuests(){
 const BOSS_IMG={serpente:'b3',goblin:'b0',troll:'b1',golem:'b2',hidra:'b3',lich:'b4',espectro:'b5',dragao:'b6',wyvern:'b7',rei:'b8'};
 const BOSS_ICO={reps:'💪',kg:'🏋️',s:'⏱️'};
 function viewBosses(){
-  return `<div class="banner frame"><img src="${UI}boss-ban.webp" alt="Batalhas de chefe: seus recordes viram monstros"></div>
+  return `${xmOn()?`<button class="xm-teaser" data-tab="natal"><span>🎄</span><div><b>Monstros de Natal chegaram!</b><small>Derrote até 25/12 e ganhe ❄️ flocos · termina em ${xmLeft()}</small></div><span>›</span></button>`:''}<div class="banner frame"><img src="${UI}boss-ban.webp" alt="Batalhas de chefe: seus recordes viram monstros"></div>
   ${!S.bw?`<div class="pv" style="padding:12px;margin-top:10px;border-color:#ffcc4d"><p>Defina seu peso corporal na ⚙️ Ficha para enfrentar os chefes de força.</p></div>`:''}
   ${BOSSES.filter(b=>!b.sex||b.sex===sexOf()||S.bosses[b.id]).map(b=>{const p=bossProgress(b);const dead=!!S.bosses[b.id];const unit=b.u==='kg'?' kg':b.u==='s'?' s':' reps';const hp=Math.round((1-p.p)*100);
    return `<div class="brow ${dead?'dead':''}"><img src="${UI}${BOSS_IMG[b.id]||'b0'}.webp" alt="${b.n}"><div class="bx">
@@ -3029,7 +3108,7 @@ function abComplete(){
   const d=abCurrent();const day=abDay(d);
   if(!abAvailable(d)||!day.items.every(dgItemDone)) return;
   const prev=levelInfo().L;const xp=abXP(d);
-  abState().done[d]=ymd();S.bonusXP+=xp;S.goldBonus+=60;
+  abState().done[d]=ymd();S.bonusXP+=xp;S.goldBonus+=60;xmEarn('ab:'+d,8,'Dia '+d+' do Abismo');
   const t=AB_TIERS.find(x=>d===x.to);
   if(t&&!S.titles.includes(t.boss)){S.titles.push(t.boss);setTimeout(()=>toast('🏆','Chefe do Abismo derrotado!','Título “'+t.boss+'”'),900)}
   sfx(d===60?'dungeonfinal':'dungeon');toast('🕳️','Dia '+d+' do Abismo concluído!','+'+xp+' XP · +60 ouro');
@@ -3158,7 +3237,7 @@ function threadSheet(key){
 
 /* ---------- MAIS ---------- */
 function viewMais(){
-  const T=[['guilda','@G','Guilda','Contratos e bênção do Mestre',1,'#ffd84a','rgba(255,200,70,.32)'],
+  const T=[...(xmOn()?[['natal','@N','Natal do Herói','Até 25/12 · ícones exclusivos',0,'#ff5a5a','rgba(255,80,80,.35)']]:[]),['guilda','@G','Guilda','Contratos e bênção do Mestre',1,'#ffd84a','rgba(255,200,70,.32)'],
     ['mestres','ic-mestre','Mestres','Treino do dia',1,'#3fe08a','rgba(60,220,130,.3)'],
     ['corrida','ic-run','Corrida','GPS e XP por km',1,'#ff7a4a','rgba(255,120,70,.3)'],
     ['temporada','ic-trophy','Temporada','Ranking do mês',1,'#ffcc4d','rgba(255,190,60,.3)'],
@@ -3173,7 +3252,7 @@ function viewMais(){
   return `<div class="banner fade"><img src="${UI}ban-keyart.webp" alt="Os três heróis"></div>
   <div class="hextitle" style="margin-top:-18px;position:relative"><span>MAIS</span></div>
   ${elitePromo()}
-  <div class="mtiles">${T.map(([k,img,n,d,el,c,g])=>`<button class="mtile ${el&&!isElite()?'lk':''}" ${k[0]==='@'?`data-a="${k.slice(1)}"`:`data-tab="${k}"`} style="--tc:${c};--tg:${g}"><img src="${img==="@G"?GA()+"icone.webp":UI+img+".webp"}" alt=""><span class="tx"><b>${n}</b><small>${d}</small></span>${el?'<span class="cr">👑</span>':''}${k==='@inbox'&&INB.unread?`<span class="inbdot">${INB.unread}</span>`:''}${k==='guilda'&&gReady()?'<span class="inbdot">!</span>':''}</button>`).join('')}</div>
+  <div class="mtiles">${T.map(([k,img,n,d,el,c,g])=>`<button class="mtile ${el&&!isElite()?'lk':''}" ${k[0]==='@'?`data-a="${k.slice(1)}"`:`data-tab="${k}"`} style="--tc:${c};--tg:${g}"><img src="${img==="@G"?GA()+"icone.webp":img==="@N"?XMA()+"xm_gorro.webp":UI+img+".webp"}" alt=""><span class="tx"><b>${n}</b><small>${d}</small></span>${el?'<span class="cr">👑</span>':''}${k==='@inbox'&&INB.unread?`<span class="inbdot">${INB.unread}</span>`:''}${k==='guilda'&&gReady()?'<span class="inbdot">!</span>':''}</button>`).join('')}</div>
   <div class="savedline">☁️ ${syncState==='cloud'?'Progresso salvo na sua conta':'Progresso salvo neste aparelho'}</div>`;
 }
 
@@ -3581,6 +3660,14 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* ===== Aviso de novidade (aparece 1 vez por pessoa) ===== */
 const NEWS=[
+ {id:'natal-1',on:()=>xmOn(),html:vip=>`<div class="tn" style="text-align:center"><button class="tn-x" data-a="close" aria-label="Fechar">×</button>
+   <span class="tag">[ SISTEMA ] · EVENTO</span>
+   <img src="${XMA()}xm_noel.webp" alt="" style="width:110px;height:110px;margin:10px auto 2px;display:block">
+   <h3 class="tn-h">O Natal do Herói começou!</h3>
+   <p class="muted" style="font-size:15px">Até <b style="color:#fff">25/12</b>, junte <b style="color:#bfe9ff">❄️ Flocos de Gelo</b> e troque por <b style="color:#ffd84a">ícones de perfil exclusivos</b> que nunca mais voltam.</p>
+   <ul class="tn-list" style="margin:12px auto;max-width:310px"><li>Derrote os 5 Monstros de Natal</li><li>Ganhe flocos na Dungeon${vip?' e na Guilda':''}</li><li>Vença o Noel Corrompido e ganhe o ícone lendário</li></ul>
+   <button class="btn gold full" style="margin-top:12px" data-a="newsXmas">🎄 Ver o evento</button>
+   <button class="btn ghost full sm tn-ghost" data-a="close">Depois</button></div>`},
  {id:'guilda-1',html:vip=>`<div class="tn" style="text-align:center"><button class="tn-x" data-a="close" aria-label="Fechar">×</button>
    <span class="tag">[ SISTEMA ] · NOVIDADE</span>
    <img src="${GA()}icone.webp" alt="" style="width:92px;height:92px;border-radius:18px;margin:12px auto 2px;display:block;border:1px solid #ffe2a3;box-shadow:0 0 18px rgba(255,200,60,.4)">
@@ -3602,7 +3689,7 @@ const NEWS=[
    <button class="btn ghost full sm tn-ghost" data-a="close">Depois</button></div>`}];
 function newsShow(){try{
   if(document.documentElement.lang==='es'||!S.created||window.__FH_TEXP||modalOpen||document.querySelector('#modal .scrim'))return;
-  const em=window.__FH_EMAIL||'';const n=NEWS.find(x=>{try{return !localStorage.getItem('fh_news_'+x.id+'_'+em)}catch(e){return false}});if(!n)return;
+  const em=window.__FH_EMAIL||'';const n=NEWS.find(x=>{try{return (!x.on||x.on())&&!localStorage.getItem('fh_news_'+x.id+'_'+em)}catch(e){return false}});if(!n)return;
   try{localStorage.setItem('fh_news_'+n.id+'_'+em,'1')}catch(e){}
   modalOpen=true;openModal(n.html(isElite()),true);
   try{if(window.fbq)fbq('trackCustom','NewsView',{id:n.id})}catch(e){}
@@ -3756,6 +3843,9 @@ const _fhRender=render;
 render=function(){if(!window.__FH_PLAN)return fhRenderLogin();if(S.plan!==window.__FH_PLAN){S.plan=window.__FH_PLAN;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}return _fhRender();};
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='m2Toggle'){if(!window.__FH_ADMIN)return;try{localStorage.setItem('fh_m2',m2On()?'0':'1')}catch(e){}tab=m2On()?'heroi':'mais';render();scrollTo(0,0);toast('🧪',m2On()?'Visual manhwa ligado':'Visual manhwa desligado');return}
+  if(a==='xmClaim'){xmClaim(b.dataset.id);return}
+  if(a==='xmBuy'){xmBuy(b.dataset.id);return}
+  if(a==='newsXmas'){closeModal();tab='natal';render();scrollTo(0,0);return}
   if(a==='gJoin'){gJoin();return}
   if(a==='gChest'){gChest();return}
   if(a==='gRoll'){gRoll();return}
