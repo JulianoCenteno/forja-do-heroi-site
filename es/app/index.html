@@ -681,6 +681,18 @@ body{background:radial-gradient(900px 600px at 50% -120px,#13224a 0%,transparent
 .compose textarea{background:rgba(10,22,48,.9);border:1px solid rgba(110,170,240,.45);border-radius:10px;font-style:italic;min-height:84px}
 .tvprev{position:relative;margin-top:10px;display:inline-block}.tvprev img{display:block;max-width:160px;max-height:160px;border-radius:10px;border:1px solid rgba(160,190,230,.5)}
 .tvprev .x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:1px solid #fff;background:#c0303a;color:#fff;font-weight:800}
+.ars-ban{margin:2px -12px 12px;padding:26px 14px 18px;text-align:center;background:radial-gradient(80% 120% at 50% 0,rgba(140,70,255,.45),transparent 70%),linear-gradient(180deg,#1a0f30,#0b0a18);border-bottom:1.5px solid rgba(170,110,255,.6)}
+.ars-ban h1{font:900 italic 28px/1 'Exo 2',Jost,sans-serif;letter-spacing:.05em;color:#fff;text-shadow:0 0 14px rgba(170,110,255,.8)}
+.ars-ban p{font:600 13.5px Jost;color:#d9c6ff;margin-top:6px}
+.ars-up{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px;border-radius:14px;border:1.5px solid rgba(255,200,80,.6);background:linear-gradient(90deg,rgba(80,55,10,.55),rgba(14,12,26,.95))}
+.ars-up.ab{border-color:rgba(170,110,255,.65);background:linear-gradient(90deg,rgba(60,20,110,.6),rgba(14,12,26,.95))}
+.ars-up img{width:70px;height:70px;border-radius:50%;flex:none}.ars-up div>b{display:block;font:800 15.5px Jost;color:#fff}.ars-up small{display:block;font-size:12.5px;color:#cfc6e6;margin:2px 0 8px;line-height:1.35}
+.ars-it{position:relative;display:flex;gap:12px;padding:12px;margin-bottom:10px;border-radius:14px;background:linear-gradient(180deg,#15121f,#0d0b16);border:1px solid rgba(255,255,255,.1)}
+.ars-it.best{border:2px solid #ffd84a;box-shadow:0 0 18px rgba(255,200,70,.25);margin-top:18px;padding-top:18px}
+.ars-it.own{opacity:.75}.ars-it img{width:76px;height:76px;border-radius:12px;flex:none}
+.ars-tx{flex:1;min-width:0}.ars-tx p b{color:#fff}.ars-it a.btn,.ars-up a.btn{text-decoration:none;display:inline-flex}.ars-tx>b{display:block;font:800 15px Jost;color:#fff}.ars-tx p{font-size:12.5px;color:#bdb6d2;margin:3px 0 6px;line-height:1.35}
+.ars-pr{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.ars-pr s{font-size:12.5px;color:#8b84a3}.ars-pr b{font:900 19px 'Exo 2';color:#7dffb0;display:inline}
+.ars-tag{position:absolute;top:-11px;left:12px;padding:3px 10px;border-radius:12px;background:linear-gradient(180deg,#ffd84a,#e0a020);color:#241600;font:900 10.5px 'Exo 2';letter-spacing:.05em}
 .xm-ban{position:relative;margin:2px -12px 0;overflow:hidden;border-bottom:1.5px solid rgba(255,120,120,.6);min-height:120px;background:radial-gradient(80% 120% at 50% 0,#5a1020,#140812)}
 .xm-ban img{display:block;width:100%;aspect-ratio:3/1;object-fit:cover}
 .xm-ban .t{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;text-align:center;background:linear-gradient(transparent,rgba(10,4,8,.92))}
@@ -2299,6 +2311,44 @@ function elitePromo(){
   return `<button class="promo" data-a="elite"><img src="${ART.keyart}" alt=""><span class="promo-t"><span class="crown">👑 CAÇADOR ELITE</span><b>Dungeon de 30 dias, ranking e muito mais</b><small>Toque para ver o que você libera</small></span></button>`;
 }
 
+/* ================== ARSENAL DO HERÓI (itens pagos) ================== */
+const ARS_IMG='/img/bumps/';
+const ARS=[
+ {id:'arsenal',n:'Arsenal Completo',img:'arsenal-v2',p:19.90,old:42.60,ck:'C9FC7C6A',tag:'OS 4 ITENS + BÔNUS · MELHOR VALOR',
+  d:'Os 4 itens abaixo juntos, mais o bônus <b>Protocolo Despertar 7 Dias</b>, que mostra como usar tudo na sua primeira semana.'},
+ {id:'diario',n:'Diário do Caçador 90 Dias',img:'diario-v2',p:7.90,old:14.90,ck:'289F1FD1',
+  d:'O app conta o XP, o diário mostra o corpo mudando: medidas, testes de força e 12 missões semanais. Você enxerga a evolução e não desiste antes do resultado.'},
+ {id:'missoes',n:'Missões Relâmpago',img:'missoes-v2',p:9.90,old:19.90,ck:'4646491D',
+  d:'30 treinos de 15 minutos sem equipamento pros dias corridos. A sequência não quebra e o bônus de XP não zera.'},
+ {id:'pergaminho',n:'Pergaminho da Regeneração',img:'pergaminho-v2',p:9.90,old:19.90,ck:'41FF1223',
+  d:'Aquecimento de 5 min, mobilidade, ritual do sono e o Semáforo do Treino: você recupera mais rápido e não perde semanas parado por dor.'},
+ {id:'grimorio',n:'Grimório da Alimentação',img:'grimorio-v2',p:14.90,old:29.90,ck:'D6B7EE4E',
+  d:'Sem a comida certa, o treino rende pela metade. Cardápio de 7 dias pra ganhar massa ou secar, com lista de compras e receitas de 5 minutos.'}];
+const arsOn=()=>!FB_PT&&document.documentElement.lang!=='es'&&!window.__FH_TRIAL;
+const arsHas=id=>{const it=window.__FH_ITEMS||[];return it.includes(id)||(id!=='arsenal'&&it.includes('arsenal'))};
+const arsAll=()=>ARS.every(x=>arsHas(x.id));
+const arsUrl=ck=>'https://appdigitalhub.com.br/c/'+ck+'?utm_source=app&utm_medium=arsenal';
+async function arsLoad(){try{const {data}=await FH.rpc('fh_my_items');window.__FH_ITEMS=Array.isArray(data)?data:[]}catch(e){window.__FH_ITEMS=window.__FH_ITEMS||[]}}
+const brlA=v=>'R$ '+v.toFixed(2).replace('.',',');
+function viewArsenal(){
+  if(!arsOn())return backMais()+`<div class="card"><p class="muted">Disponível em breve.</p></div>`;
+  const rec=window.__FH_PLAN==='recruta',ab=(window.__FH_AB||0)>0;
+  const top=[];
+  if(rec)top.push(`<div class="ars-up"><img src="${ARS_IMG}elite-medalha.webp" alt=""><div><b>Suba para Caçador Elite</b><small>Os 3 mestres, as 4 fichas, Dungeon de 30 dias, Taverna e muito mais. Pague só a diferença.</small><a class="btn gold sm" href="${UPG_CHECKOUT}" target="_blank" rel="noopener" data-ars="upgrade">👑 Ver o upgrade</a></div></div>`);
+  if(!ab)top.push(`<div class="ars-up ab"><img src="${ARS_IMG}abismo-medalha.webp" alt=""><div><b>Dungeon do Abismo</b><small>Mais 60 treinos avançados depois da primeira Dungeon, 4 chefes e o título “Imperador do Abismo”.</small><button class="btn sm" data-a="arsAbismo">🕳️ Conhecer · US$ 9.90</button></div></div>`);
+  const allOwn=arsHas('arsenal');
+  const cards=ARS.map(x=>{const own=arsHas(x.id);if(x.id!=='arsenal'&&allOwn)return '';
+    return `<div class="ars-it ${x.id==='arsenal'?'best':''} ${own?'own':''}">${x.tag&&!own?`<span class="ars-tag">${x.tag}</span>`:''}
+     <img src="${ARS_IMG}${x.img}.webp" alt="" loading="lazy"><div class="ars-tx"><b>${x.n}</b><p>${x.d}</p>
+     ${own?`<span class="done-tag">✓ VOCÊ JÁ TEM</span><small class="dim" style="display:block;margin-top:4px">O PDF está no e-mail da compra.</small>`:`<div class="ars-pr"><s>${brlA(x.old)}</s><b>${brlA(x.p)}</b></div><a class="btn ${x.id==='arsenal'?'gold':''} sm" href="${arsUrl(x.ck)}" target="_blank" rel="noopener" data-ars="${x.id}">${x.id==='arsenal'?'⚔️ Levar o Arsenal':'Quero este'}</a>`}</div></div>`}).join('');
+  return backMais()+`<div class="ars-ban"><h1>ARSENAL DO HERÓI</h1><p>Itens que aceleram o seu resultado fora do app</p></div>
+  ${top.join('')}
+  <h2 style="font-size:17px;margin-top:16px">⚔️ Itens do ferreiro</h2>
+  <p class="muted" style="font-size:13px;margin:-4px 0 10px">PDFs para usar junto com o app. Pagamento único, chegam no seu e-mail na hora.</p>
+  ${cards}
+  ${arsAll()?'':`<p class="dim" style="font-size:12.5px;text-align:center;margin:12px 0 4px">Use o mesmo e-mail da sua conta na compra.</p>`}`;
+}
+
 /* ================== EVENTO DE NATAL (até 25/12) ================== */
 const XM={from:'2026-12-03',to:'2026-12-25'};
 const XMA=()=>FH_URL+'/storage/v1/object/public/fh/art/natal/';
@@ -2869,7 +2919,7 @@ function render(){
   ensureQuests();
   $('#nav').hidden=false;
   document.body.classList.toggle('m2',m2On());
-  const views={mestres:viewMestres,corrida:viewCorrida,heroi:viewHero,treinar:viewTrain,dungeon:viewDungeon,missoes:viewQuests,chefes:viewBosses,taverna:viewTaverna,guilda:viewGuilda,natal:viewNatal,mais:viewMais,loja:viewShop,diario:viewLog,temporada:viewSeason,progressao:viewProgress,planilha:viewSheet,alquimia:viewAlquimia};
+  const views={mestres:viewMestres,corrida:viewCorrida,heroi:viewHero,treinar:viewTrain,dungeon:viewDungeon,missoes:viewQuests,chefes:viewBosses,taverna:viewTaverna,guilda:viewGuilda,natal:viewNatal,arsenal:viewArsenal,mais:viewMais,loja:viewShop,diario:viewLog,temporada:viewSeason,progressao:viewProgress,planilha:viewSheet,alquimia:viewAlquimia};
   $('#app').classList.toggle('z',['heroi','treinar','dungeon','missoes','chefes','taverna','guilda','mais'].includes(tab));
   emgTick();
   $('#app').innerHTML=topBar()+trialBar()+(['heroi','treinar','missoes'].includes(tab)?sysAlerts():'')+(tab==='heroi'?installBanner():'')+(MUS.tracks[tab]?musicBtn():'')+views[tab]()+(tab==='mais'?'':`<div class="sync" id="sync">${syncLabel()}</div>`);
@@ -2939,7 +2989,7 @@ function renderNav(){
   const qReady=S.q.ids.some(id=>{const q=QUESTS.find(x=>x.id===id);return q&&!S.q.claimed.includes(id)&&q.f(es)>=q.goal});
   const items=[['heroi','Herói'],['treinar','Treinar'],['dungeon','Dungeon'],['missoes','Missões'],['chefes','Chefes'],['taverna','Taverna'],['mais','Mais']];
   const gR=gReady();
-  const navTab=['loja','diario','temporada','progressao','planilha','alquimia','guilda','natal'].includes(tab)?'mais':tab;
+  const navTab=['loja','diario','temporada','progressao','planilha','alquimia','guilda','natal','arsenal'].includes(tab)?'mais':tab;
   $('#nav').innerHTML='<div class="in">'+items.map(([k,n])=>`<button class="${navTab===k?'on':''}" data-tab="${k}"><img src="${m2On()?M2+'nav_'+k+'.webp':UI+'nav-'+k+'.webp'}" ${m2On()?`onerror="this.onerror=null;this.src='${UI}nav-${k}.webp'"`:''} alt="">${n}${k==='missoes'&&qReady?'<span class="dot"></span>':''}${k==='dungeon'&&!isElite()?'<span class="lockdot">🔒</span>':''}${k==='mais'&&gR?'<span class="dot"></span>':''}</button>`).join('')+'</div>';
 }
 
@@ -3282,7 +3332,7 @@ function threadSheet(key){
 
 /* ---------- MAIS ---------- */
 function viewMais(){
-  const T=[...(xmOn()?[['natal','@N','Natal do Herói','Até 25/12 · ícones exclusivos',0,'#ff5a5a','rgba(255,80,80,.35)']]:[]),['guilda','@G','Guilda','Contratos e bênção do Mestre',1,'#ffd84a','rgba(255,200,70,.32)'],
+  const T=[...(xmOn()?[['natal','@N','Natal do Herói','Até 25/12 · ícones exclusivos',0,'#ff5a5a','rgba(255,80,80,.35)']]:[]),['guilda','@G','Guilda','Contratos e bênção do Mestre',1,'#ffd84a','rgba(255,200,70,.32)'],...(arsOn()&&!arsAll()?[['arsenal','@A','Arsenal do Herói','Itens que aceleram seu resultado',0,'#c9a2ff','rgba(170,110,255,.32)']]:[]),
     ['mestres','ic-mestre','Mestres','Treino do dia',1,'#3fe08a','rgba(60,220,130,.3)'],
     ['corrida','ic-run','Corrida','GPS e XP por km',1,'#ff7a4a','rgba(255,120,70,.3)'],
     ['temporada','ic-trophy','Temporada','Ranking do mês',1,'#ffcc4d','rgba(255,190,60,.3)'],
@@ -3297,7 +3347,7 @@ function viewMais(){
   return `<div class="banner fade"><img src="${UI}ban-keyart.webp" alt="Os três heróis"></div>
   <div class="hextitle" style="margin-top:-18px;position:relative"><span>MAIS</span></div>
   ${elitePromo()}
-  <div class="mtiles">${T.map(([k,img,n,d,el,c,g])=>`<button class="mtile ${el&&!isElite()?'lk':''}" ${k[0]==='@'?`data-a="${k.slice(1)}"`:`data-tab="${k}"`} style="--tc:${c};--tg:${g}"><img src="${img==="@G"?GA()+"icone.webp":img==="@N"?XMA()+"xm_gorro.webp":UI+img+".webp"}" alt=""><span class="tx"><b>${n}</b><small>${d}</small></span>${el?'<span class="cr">👑</span>':''}${k==='@inbox'&&INB.unread?`<span class="inbdot">${INB.unread}</span>`:''}${k==='guilda'&&gReady()?'<span class="inbdot">!</span>':''}</button>`).join('')}</div>
+  <div class="mtiles">${T.map(([k,img,n,d,el,c,g])=>`<button class="mtile ${el&&!isElite()?'lk':''}" ${k[0]==='@'?`data-a="${k.slice(1)}"`:`data-tab="${k}"`} style="--tc:${c};--tg:${g}"><img src="${img==="@G"?GA()+"icone.webp":img==="@N"?XMA()+"xm_gorro.webp":img==="@A"?"/img/bumps/arsenal-v2.webp":UI+img+".webp"}" alt=""><span class="tx"><b>${n}</b><small>${d}</small></span>${el?'<span class="cr">👑</span>':''}${k==='@inbox'&&INB.unread?`<span class="inbdot">${INB.unread}</span>`:''}${k==='guilda'&&gReady()?'<span class="inbdot">!</span>':''}</button>`).join('')}</div>
   <div class="savedline">☁️ ${syncState==='cloud'?'Progresso salvo na sua conta':'Progresso salvo neste aparelho'}</div>`;
 }
 
@@ -3713,6 +3763,13 @@ const NEWS=[
    <ul class="tn-list" style="margin:12px auto;max-width:310px"><li>Derrote os 5 Monstros de Natal</li><li>Ganhe flocos na Dungeon${vip?' e na Guilda':''}</li><li>Vença o Noel Corrompido e ganhe o ícone lendário</li></ul>
    <button class="btn gold full" style="margin-top:12px" data-a="newsXmas">🎄 Ver o evento</button>
    <button class="btn ghost full sm tn-ghost" data-a="close">Depois</button></div>`},
+ {id:'arsenal-1',on:()=>arsOn(),html:vip=>`<div class="tn" style="text-align:center"><button class="tn-x" data-a="close" aria-label="Fechar">×</button>
+   <span class="tag">[ SISTEMA ] · NOVIDADE</span>
+   <img src="/img/bumps/arsenal-v2.webp" alt="" style="width:120px;height:120px;margin:10px auto 2px;display:block;border-radius:14px">
+   <h3 class="tn-h">O Arsenal do Herói abriu</h3>
+   <p class="muted" style="font-size:15px">Itens para usar junto com o app: diário de evolução, treinos relâmpago, recuperação e cardápio. Fica no menu <b style="color:#fff">Mais</b>.</p>
+   <button class="btn gold full" style="margin-top:12px" data-a="newsArs">⚔️ Ver o Arsenal</button>
+   <button class="btn ghost full sm tn-ghost" data-a="close">Depois</button></div>`},
  {id:'guilda-1',html:vip=>`<div class="tn" style="text-align:center"><button class="tn-x" data-a="close" aria-label="Fechar">×</button>
    <span class="tag">[ SISTEMA ] · NOVIDADE</span>
    <img src="${GA()}icone.webp" alt="" style="width:92px;height:92px;border-radius:18px;margin:12px auto 2px;display:block;border:1px solid #ffe2a3;box-shadow:0 0 18px rgba(255,200,60,.4)">
@@ -3752,7 +3809,7 @@ async function fhAfterLogin(){
   if(S.ownerUid&&S.ownerUid!==uid){S=blank();}
   S.ownerUid=uid;
   fhShim(uid,!!me.admin);
-  render();initCloud();
+  render();initCloud();arsLoad().then(()=>{if(tab==='mais'||tab==='arsenal')render()});
   setTimeout(async()=>{if(/[?&]msg=1/.test(location.search)){await inbLoad();inbOpen()}else inbCheck()},1000);
   setTimeout(()=>trialNudge('abrir'),1800);
   setTimeout(newsShow,4500);
@@ -3890,6 +3947,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
   if(a==='m2Toggle'){if(!window.__FH_ADMIN)return;try{localStorage.setItem('fh_m2',m2On()?'0':'1')}catch(e){}tab=m2On()?'heroi':'mais';render();scrollTo(0,0);toast('🧪',m2On()?'Visual manhwa ligado':'Visual manhwa desligado');return}
   if(a==='xmClaim'){xmClaim(b.dataset.id);return}
   if(a==='xmBuy'){xmBuy(b.dataset.id);return}
+  if(a==='arsAbismo'){abBuyModal();return}
+  if(a==='newsArs'){closeModal();tab='arsenal';render();scrollTo(0,0);return}
   if(a==='newsXmas'){closeModal();tab='natal';render();scrollTo(0,0);return}
   if(a==='gJoin'){gJoin();return}
   if(a==='gChest'){gChest();return}

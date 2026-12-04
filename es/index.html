@@ -218,6 +218,13 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(180deg,#fffbe3,#ffd34d 
 .pm-yes{margin-top:14px;padding:16px 12px;font-size:16.5px;background:linear-gradient(180deg,#2fd36b,#14a24a);border:2px solid #8dffb8;box-shadow:0 0 22px rgba(47,211,107,.55);text-shadow:0 1px 2px rgba(0,0,0,.35);animation:pmg 1.6s infinite}
 .pm-no{margin-top:10px;padding:12px;font-size:14px;background:linear-gradient(180deg,#e2414f,#b3202e);border:1px solid #ff9aa4;box-shadow:0 0 12px rgba(226,65,79,.35)}
 @keyframes pmg{50%{box-shadow:0 0 36px rgba(47,211,107,.9)}}
+.combo{position:relative;margin:26px 0 6px;padding:22px 16px 16px;border-radius:18px;background:radial-gradient(120% 80% at 50% 0,rgba(120,40,200,.35),transparent 70%),linear-gradient(180deg,#1a0d2e,#0a0a1c);border:2px solid #a45cff;box-shadow:0 0 22px rgba(164,92,255,.35)}
+.combo .ctag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 14px;border-radius:20px;background:linear-gradient(180deg,#b57bff,#7a2fe0);font:900 11.5px 'Exo 2';letter-spacing:.06em;color:#fff}
+.cb-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.cb-top img{width:84px;height:84px;border-radius:50%;flex:none}
+.cb-top b{display:block;font:900 21px 'Exo 2';color:#fff}.cb-top small{font-size:13.5px;color:#cdb6ff}
+.cb-pr{display:flex;flex-direction:column;align-items:center;gap:2px;margin:12px 0 10px}.cb-old{font-size:13px;color:var(--mut)}
+.cb-new{font:900 40px/1 'Exo 2';color:#fff}.cb-new small{font-size:18px;margin-right:3px}.cb-sv{font-size:13px;color:#7dffb0;font-weight:700}
+.cbtn{background:linear-gradient(180deg,#b57bff,#7a2fe0)!important;color:#fff!important;box-shadow:0 6px 0 #4a1a8f!important}
 .offer2{margin:14px 0 4px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .o2h{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .o2h b{font:900 18px 'Exo 2';color:#fff;display:block}.o2h small{font-size:13px;color:var(--mut)}
@@ -269,6 +276,7 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(180deg,#fffbe3,#ffd34d 
 (function(){
 'use strict';
 const CHECKOUT='https://pay.cakto.com.br/32v25at',CHECKOUT_R='https://pay.cakto.com.br/8qufk55',CHECKOUT_POP='https://pay.cakto.com.br/36craxz';
+const CHECKOUT_C='https://appdigitalhub.com.br/c/F700923A';
 const IMG='https://lpdicrpetxqnoxceozfa.supabase.co/storage/v1/object/public/fh-public/quiz/';
 const FULL=29, FINAL=12.90, TOTAL=+(FULL-FINAL).toFixed(2); // US$ 16.10 de crédito
 const $=s=>document.querySelector(s);
@@ -507,12 +515,12 @@ function vRes(){const p=profile();const probs=A.prob||[];
  <p class="foot">Forja do Herói · Entrenamiento RPG</p>
 </section>`}
 function secTrack(){try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mlog('sec','res',idx,e.target.dataset.sec);io.unobserve(e.target)}}),{threshold:.35});
- [['.sheet','ficha'],['.mirror','inimigos'],['.phone','video'],['.dep','depoimentos'],['.offer2','recruta'],['#offer','elite'],['#offer .calc','preco'],['#buy','botao_elite']].forEach(([q,n])=>{const el=document.querySelector(q);if(el){el.dataset.sec=n;io.observe(el)}})}catch(e){}}
+ [['.sheet','ficha'],['.mirror','inimigos'],['.phone','video'],['.dep','depoimentos'],['.offer2','recruta'],['#offer','elite'],['.combo','combo'],['#offer .calc','preco'],['#buy','botao_elite']].forEach(([q,n])=>{const el=document.querySelector(q);if(el){el.dataset.sec=n;io.observe(el)}})}catch(e){}}
 function runRes(){const p=profile();
  secTrack();track('ViewContent',{content_name:'Quiz Elite',value:FINAL,currency:'USD'});track('QuizComplete',{classe:p.cls,ficha:p.ficha},true);
  setTimeout(()=>document.querySelectorAll('.attr .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),200);
  sfx.win();confetti(innerWidth/2,innerHeight*.3,90,['#ffd34d','#4fd2ff','#ffffff','#ff6a7a','#5dffa0']);
- const url=withQs(CHECKOUT);const ur=withQs(CHECKOUT_R);$('#buyR').href=ur;$('#buyR').onclick=e=>{e.preventDefault();if(document.querySelector('.pm'))return;try{popRecruta(p,ur)}catch(err){location.href=ur}};['#buy','#buy2','#stickyBtn'].forEach(s=>{const a=$(s);a.href=url;a.onclick=()=>{track('InitiateCheckout',{value:FINAL,currency:'USD',content_name:'Quiz Elite'});mlog('checkout','res',idx,'elite_12_90_usd')}});
+ const url=withQs(CHECKOUT);const ur=withQs(CHECKOUT_R);const uc=withQs(CHECKOUT_C);const bc=$('#buyC');if(bc){bc.href=uc;bc.onclick=()=>{track('InitiateCheckout',{value:39.9,currency:'USD',content_name:'Quiz Pacote Lendário'});mlog('checkout','res',idx,'combo_39_90')}}$('#buyR').href=ur;$('#buyR').onclick=e=>{e.preventDefault();if(document.querySelector('.pm'))return;try{popRecruta(p,ur)}catch(err){location.href=ur}};['#buy','#buy2','#stickyBtn'].forEach(s=>{const a=$(s);a.href=url;a.onclick=()=>{track('InitiateCheckout',{value:FINAL,currency:'USD',content_name:'Quiz Elite'});mlog('checkout','res',idx,'elite_12_90_usd')}});
  // vídeo do app: toca só quando aparece na tela
  const dv=$('#demo');if(dv){const vo=new IntersectionObserver(es=>{if(es[0].isIntersecting){dv.preload='auto';dv.play().catch(()=>{})}else dv.pause()},{threshold:.35});vo.observe(dv)}
  // contagem das moedas quando a oferta aparece
