@@ -2303,6 +2303,13 @@ const arsOn=()=>!FB_PT&&document.documentElement.lang!=='es'&&!window.__FH_TRIAL
 const arsHas=id=>{const it=window.__FH_ITEMS||[];return it.includes(id)||(id!=='arsenal'&&it.includes('arsenal'))};
 const arsAll=()=>ARS.every(x=>arsHas(x.id));
 const arsUrl=ck=>'https://appdigitalhub.com.br/c/'+ck+'?utm_source=app&utm_medium=arsenal';
+/* títulos dados pelo Sistema (Temporada etc.) */
+async function awLoad(){try{const {data}=await FH.from('fh_awards').select('title,note').order('id');(data||[]).forEach(a=>{if(!a||!a.title||S.titles.includes(a.title))return;S.titles.push(a.title);save();
+  queueModal(()=>openModal(`<div class="lvup"><div style="font-size:60px">🏆</div><div class="cap">[ SISTEMA ] · TEMPORADA</div>
+   <h3 style="margin-top:8px">Título conquistado!</h3><p class="muted" style="margin:8px 0 4px">${esc(a.note||'')}</p>
+   <div style="font:900 22px 'Exo 2';color:#ffd84a;margin:10px 0 14px;text-shadow:0 0 12px rgba(255,200,70,.6)">“${esc(a.title)}”</div>
+   <button class="btn gold full" data-a="awUse" data-t="${esc(a.title)}">👑 Usar este título</button>
+   <button class="btn ghost full sm" style="margin-top:8px" data-a="close">Depois</button></div>`,true))})}catch(e){}}
 async function arsLoad(){try{const {data}=await FH.rpc('fh_my_items');window.__FH_ITEMS=Array.isArray(data)?data:[]}catch(e){window.__FH_ITEMS=window.__FH_ITEMS||[]}}
 const brlA=v=>'R$ '+v.toFixed(2).replace('.',',');
 function viewArsenal(){
@@ -3784,7 +3791,7 @@ async function fhAfterLogin(){
   if(S.ownerUid&&S.ownerUid!==uid){S=blank();}
   S.ownerUid=uid;
   fhShim(uid,!!me.admin);
-  render();initCloud();arsLoad().then(()=>{if(tab==='mais'||tab==='arsenal')render()});
+  render();initCloud();setTimeout(awLoad,2500);arsLoad().then(()=>{if(tab==='mais'||tab==='arsenal')render()});
   setTimeout(async()=>{if(/[?&]msg=1/.test(location.search)){await inbLoad();inbOpen()}else inbCheck()},1000);
   setTimeout(()=>trialNudge('abrir'),1800);
   setTimeout(newsShow,4500);
@@ -3923,6 +3930,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
   if(a==='xmClaim'){xmClaim(b.dataset.id);return}
   if(a==='xmBuy'){xmBuy(b.dataset.id);return}
   if(a==='arsAbismo'){abBuyModal();return}
+  if(a==='awUse'){S.title=b.dataset.t;save();closeModal();render();toast('👑','Título equipado',S.title);return}
   if(a==='newsArs'){closeModal();tab='arsenal';render();scrollTo(0,0);return}
   if(a==='newsXmas'){closeModal();tab='natal';render();scrollTo(0,0);return}
   if(a==='gJoin'){gJoin();return}
