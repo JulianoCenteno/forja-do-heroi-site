@@ -1570,6 +1570,24 @@ async function saveRemote(){
 }
 function setSync(s){syncState=s;const el=$('#sync');if(el)el.textContent=syncLabel()}
 function syncLabel(){return syncState==='cloud'?'☁️ Progresso salvo na sua conta':'💾 Progresso salvo neste aparelho · faça backup na ⚙️ Ficha'}
+/* junta o progresso local com o da nuvem (nunca descarta treinos de outro aparelho) */
+function lastTs(x){let m=0;(x&&x.log||[]).forEach(e=>{if((e.ts||0)>m)m=e.ts});return m}
+function mergeSaves(a,b){
+  const ta=lastTs(a),tb=lastTs(b);
+  const base=(tb>ta||(tb===ta&&(b.updated||0)>(a.updated||0)))?b:a, oth=base===a?b:a;
+  const o=JSON.parse(JSON.stringify(base));
+  const del=new Set([...(a.logDel||[]),...(b.logDel||[])]);o.logDel=[...del].slice(-400);
+  const ids=new Set();o.log=(o.log||[]).filter(e=>{if(!e||del.has(e.id))return false;if(e.id)ids.add(e.id);return true});
+  (oth.log||[]).forEach(e=>{if(e&&e.id&&!ids.has(e.id)&&!del.has(e.id)){o.log.push(JSON.parse(JSON.stringify(e)));ids.add(e.id)}});
+  o.log.sort((x,y)=>(x.ts||0)-(y.ts||0));
+  const mobj=(k,sub)=>{const A=sub?((a[k]||{})[sub]||{}):(a[k]||{}),B=sub?((b[k]||{})[sub]||{}):(b[k]||{});const v=Object.assign({},oth===a?A:B,base===a?A:B);if(sub){o[k]=o[k]||{};o[k][sub]=v}else o[k]=v};
+  mobj('dg','done');mobj('ab','done');mobj('bosses');mobj('ach');
+  ['titles','icons','walls'].forEach(k=>{if(a[k]||b[k])o[k]=[...new Set([...(a[k]||[]),...(b[k]||[])])]});
+  ['bonusXP','goldBonus','goldSpent','qTotal','penWins'].forEach(k=>{if(a[k]!=null||b[k]!=null)o[k]=Math.max(+a[k]||0,+b[k]||0)});
+  if(a.xmas||b.xmas){o.xmas={earn:Object.assign({},(oth.xmas||{}).earn,(base.xmas||{}).earn),spent:Math.max(+(a.xmas||{}).spent||0,+(b.xmas||{}).spent||0)}}
+  o.updated=Math.max(a.updated||0,b.updated||0);o.lastSeen=Math.max(a.lastSeen||0,b.lastSeen||0);
+  return o;
+}
 async function initCloud(){
   try{
     if(!window.claude||typeof claude.use!=='function') return;
@@ -1583,10 +1601,12 @@ async function initCloud(){
     const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
     dbRef=ref;
     const remote=snap&&snap.exists?snap.data():null;
-    if(remote&&remote.created&&(remote.updated||0)>(S.updated||0)){
-      S=migrate(JSON.parse(JSON.stringify(remote)));
+    if(remote&&remote.created){
+      const before=JSON.stringify(remote);
+      S=migrate(S.created?mergeSaves(S,remote):JSON.parse(before));
       try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
       setSync('cloud'); render();
+      if(JSON.stringify(S)!==before) saveRemote();
     }else if(S.created){ setSync('cloud'); saveRemote(); }
     else setSync('cloud');
   }catch(e){}
@@ -1833,7 +1853,7 @@ function buy(id){
   else { if(S.titles.includes(it.v)) return; S.titles.push(it.v); S.title=it.v; }
   S.goldSpent+=it.p; sfx('coin'); toast(it.e,'Comprado!',it.n); save(); render();
 }
-function deleteEntry(id){S.log=S.log.filter(e=>e.id!==id);revalidateToday();save();render()}
+function deleteEntry(id){S.log=S.log.filter(e=>e.id!==id);S.logDel=[...(S.logDel||[]),id].slice(-400);revalidateToday();save();render()}
 
 /* ================== UI: TOAST / MODAL ================== */
 function toast(e,t,sub){
