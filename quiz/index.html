@@ -258,6 +258,28 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(180deg,#fffbe3,#ffd34d 
 .sticky .btn{max-width:488px;margin:0 auto}
 .foot{text-align:center;font-size:12px;color:#5f6c94;margin-top:26px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* presentes grátis (baú) */
+.gifts{margin:12px 0 4px;padding:11px 13px;border-radius:14px;background:linear-gradient(90deg,rgba(255,200,58,.18),rgba(255,200,58,.05));border:1px solid rgba(255,200,58,.55);box-shadow:0 0 22px rgba(255,180,40,.15);text-align:left}
+.gifts .gt{font:900 12.5px 'Exo 2';letter-spacing:.14em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.gifts .gt i{font-style:normal;font-size:18px;animation:bump 1.6s infinite}
+.gifts ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.gifts li{font-size:14px;color:#ffe9b0}.gifts li b{color:#fff}
+.chest{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;background:rgba(255,200,58,.14);border:1px solid rgba(255,200,58,.5);font:800 12px 'Exo 2';color:#ffe9b0;white-space:nowrap}
+.chest.bump{animation:bump .45s}
+.gtoast{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,rgba(255,200,58,.28),transparent 60%);animation:lvbg 2.2s forwards}
+.gtoast>div{text-align:center;padding:16px 22px;border-radius:18px;background:rgba(10,14,34,.92);border:1px solid rgba(255,200,58,.7);box-shadow:0 0 40px rgba(255,190,40,.35);max-width:320px}
+.gtoast .gi{font-size:44px;line-height:1}
+.gtoast small{display:block;font:800 11.5px 'Exo 2';letter-spacing:.24em;color:var(--gold);margin-top:6px}
+.gtoast b{display:block;font:900 20px 'Exo 2';color:#fff;margin-top:4px}
+.gtoast em{display:block;font-style:normal;font-size:13px;color:#cfd8ea;margin-top:4px}
+.gift{margin:16px 0 6px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(40,30,8,.9),rgba(10,12,30,.95));border:1px solid rgba(255,200,58,.6);box-shadow:0 0 34px rgba(255,180,40,.2)}
+.gift .gh{padding:12px 16px;background:linear-gradient(90deg,rgba(255,200,58,.25),rgba(255,200,58,.06));font:900 13px 'Exo 2';letter-spacing:.14em;color:var(--gold)}
+.gift .gh span{display:block;font:600 13px 'Exo 2';letter-spacing:0;color:#ffe9b0;margin-top:3px}
+.gift ol{margin:0;padding:10px 16px 4px 36px}
+.gift li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14.5px;color:#e8eefc}
+.gift li b{color:#fff}.gift li small{color:var(--gold);font-weight:800;margin-left:6px}
+.gift .gn{padding:8px 16px 14px;font-size:13.5px;color:#cfd8ea}
+.gift .gn b{color:#fff}
 .skip{display:block;margin:12px auto 0;background:none;border:0;color:#8ea3c4;font:600 14px 'Exo 2',sans-serif;text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer}
 </style><script src="https://arapuca-nine.vercel.app/s/11d6ae37c5f1.js" async></script>
 </head>
@@ -265,7 +287,7 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(180deg,#fffbe3,#ffd34d 
 <canvas id="fx"></canvas><div class="bgimg"></div>
 <div class="app">
  <div class="hud" id="hud">
-  <div class="hrow"><span class="lvl" id="lvl">NV 1</span><div class="xp"><i id="xpb"></i></div><span class="wallet" id="wal"><img src="/app/img/ui/ic-coin.webp" alt=""><span id="walv">R$ 0,00</span></span></div>
+  <div class="hrow"><span class="lvl" id="lvl">NV 1</span><div class="xp"><i id="xpb"></i></div><span class="chest" id="chest">🎁 <span id="chestv">em 5</span></span><span class="wallet" id="wal"><img src="/app/img/ui/ic-coin.webp" alt=""><span id="walv">R$ 0,00</span></span></div>
   <button class="back" id="back" type="button">← voltar</button>
  </div>
  <main id="main"></main>
@@ -308,7 +330,7 @@ const fem=()=>A.sexo==='f';
 const hero=()=>fem()?'Caçadora':'Caçador';
 // rw = centavos de desconto ganhos ao responder (a última etapa fecha o total exato)
 const S=[
- {id:'sexo',t:'pic',intro:true,rw:250,cap:'[ SISTEMA ] · Teste do Despertar',q:()=>'Descubra sua <em>classe de herói</em>',sub:'Responda em 2 minutos, ganhe <b style="color:#ffd767">crédito em cada resposta</b> e receba um plano de treino feito pra você. <b>Pra começar, você é:</b>',opts:[['m','Homem',IMG+'sexo-m.webp'],['f','Mulher',IMG+'sexo-f.webp']]},
+ {id:'sexo',t:'pic',intro:true,rw:250,cap:'[ SISTEMA ] · Teste do Despertar',q:()=>'Descubra sua <em>classe de herói</em>',sub:'Responda em 2 minutos e o Sistema monta um plano de treino feito pra você. <b>Pra começar, você é:</b>',opts:[['m','Homem',IMG+'sexo-m.webp'],['f','Mulher',IMG+'sexo-f.webp']]},
  {id:'nome',t:'input',rw:200,cap:'Registro do jogador',q:()=>'Como o Sistema deve te chamar?',sub:'Seu nome vai aparecer na sua ficha de '+(fem()?'heroína':'herói')+'.',ph:'Seu primeiro nome'},
  {id:'idade',img:'/app/img/ui/ban-keyart.webp',t:'one',rw:200,cap:'Ficha do jogador',q:()=>'Qual é a sua idade?',sub:'O Sistema ajusta a intensidade ao seu corpo.',opts:[['18','18 a 24 anos','🗡️'],['25','25 a 34 anos','🛡️'],['35','35 a 44 anos','⚔️'],['45','45 anos ou mais','👑']]},
  {id:'obj',img:'/img/v2/hero-art.webp',t:'one',rw:300,cap:'Missão principal',q:()=>'Qual é a sua missão principal, '+nm()+'?',get opts(){const b=[['massa','Ganhar massa muscular','💪','Ficar maior e mais forte'],['emag','Perder gordura','🔥','Secar e ganhar disposição'],['forca','Ficar mais forte','🏋️','Levantar mais peso, ter mais força'],['def','Definir o corpo','⚡','Ficar com o shape marcado']];return fem()?[['glu','Glúteos e pernas','🍑','Pernas fortes e glúteo empinado'],...b]:b}},
@@ -362,7 +384,12 @@ requestAnimationFrame(loop);
 /* ---------- HUD ---------- */
 function answered(){return S.slice(0,idx).filter(s=>['input','one','multi','pic'].includes(s.t)).length}
 function hud(){const s=S[idx];const on=!['intro','load','res'].includes(s.t);$('#hud').classList.toggle('on',on);$('#back').classList.toggle('on',on&&hist.length>1);
- const n=answered();$('#xpb').style.width=Math.round(n/QN*100)+'%';$('#lvl').textContent='NV '+(1+Math.floor(n/4));$('#walv').textContent=brl(W/100)}
+ const n=answered();$('#xpb').style.width=Math.round(n/QN*100)+'%';$('#lvl').textContent='NV '+(1+Math.floor(n/4));$('#walv').textContent=brl(W/100);
+ const nx=GIFTS.find(g=>g.at>n);$('#chestv').textContent=nx?'em '+(nx.at-n):'pronto'}
+/* presentes: desbloqueiam durante o teste (o loop que segura até o fim) e são entregues no resultado */
+const GIFTS=[{at:5,k:'_g1',t:'Sua Ficha de Herói',e:'Guardada no seu baú. Abre no final do teste.'},{at:11,k:'_g2',t:'Seu Treino do Dia 1',e:'Pronto pra fazer hoje. Faltam poucas perguntas!'},{at:QN,k:'_g3'}];
+function giftCheck(){const n=answered();const g=GIFTS.find(x=>x.t&&n>=x.at&&!A[x.k]);if(!g)return;A[g.k]=1;save();
+ setTimeout(()=>{const d=document.createElement('div');d.className='gtoast';d.innerHTML=`<div><div class="gi">🎁</div><small>[ SISTEMA ] · PRESENTE DESBLOQUEADO</small><b>${g.t}</b><em>${g.e}</em></div>`;document.body.appendChild(d);sfx.lv();confetti(innerWidth/2,innerHeight*.42,50,['#ffd34d','#ffb020','#fff3b0','#ffffff']);const c=$('#chest');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');mlog('gift',g.k,idx,g.t);setTimeout(()=>d.remove(),2300)},650)}
 function bumpWallet(){const w=$('#wal');w.classList.remove('bump');void w.offsetWidth;w.classList.add('bump')}
 function reward(c,fromEl){if(!c)return;const before=1+Math.floor(answered()/4);
  W+=c;const r=fromEl?fromEl.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
@@ -382,17 +409,18 @@ function next(){go(idx+1)}
 $('#back').onclick=()=>{if(!hist.length)return;const p=hist.pop();const s=S[idx];idx=p;
  const cur=S[idx];if(cur.rw&&A[cur.id]!=null&&cur.t!=='inter'){W-=cur.rw;delete A[cur.id]}save();render()};
 function save(){store.set({A,W,idx,hist})}
-function qhead(s){if(s.intro)return `<img class="ilogo" src="/img/logo-transp.webp" alt="Forja do Herói"><div class="cap">${s.cap}</div><h1 style="margin:6px 0 8px">${s.q()}</h1><p class="sub">${s.sub}</p>`;return `${s.img?`<img class="qban" src="${s.img}" alt="">`:''}<div class="cap">${s.cap}</div><h2>${s.q()}</h2>${s.sub?`<p class="sub">${s.sub}</p>`:''}<div class="qnum">PERGUNTA ${answered()+1} DE ${QN} · vale <b style="color:#ffd767">${brl(s.rw/100)} de crédito</b></div>`}
+function giftBox(){return `<div class="gifts"><div class="gt"><i>🎁</i> No final você ganha, grátis:</div><ul><li>✓ <b>Sua Ficha de Herói</b> com classe, rank e atributos</li><li>✓ <b>Seu Treino do Dia 1</b> pronto pra fazer hoje</li><li>✓ <b>Até ${brl(TOTAL)} de crédito</b> que você junta respondendo</li></ul></div>`}
+function qhead(s){if(s.intro)return `<img class="ilogo" src="/img/logo-transp.webp" alt="Forja do Herói"><div class="cap">${s.cap}</div><h1 style="margin:6px 0 8px">${s.q()}</h1>${giftBox()}<p class="sub" style="margin-top:10px">${s.sub}</p>`;return `${s.img?`<img class="qban" src="${s.img}" alt="">`:''}<div class="cap">${s.cap}</div><h2>${s.q()}</h2>${s.sub?`<p class="sub">${s.sub}</p>`:''}<div class="qnum">PERGUNTA ${answered()+1} DE ${QN} · vale <b style="color:#ffd767">${brl(s.rw/100)} de crédito</b></div>`}
 function render(){const s=S[idx];document.body.classList.toggle('res',s.t==='res');$('#sticky').classList.remove('on');hud();
  let h='';
  if(s.t==='intro')h=vIntro();
  else if(s.t==='input')h=`<section class="scr on">${qhead(s)}<div class="field"><input id="inp" maxlength="24" autocomplete="given-name" placeholder="${s.ph}" value="${esc(A[s.id]||'')}"></div><button class="btn" id="ok" disabled>Confirmar</button><button class="skip" id="skip" type="button">Prefiro não dizer · pular</button><p class="hint">🔒 Ninguém além do Sistema vê suas respostas.</p></section>`;
- else if(s.t==='one'||s.t==='pic')h=`<section class="scr on">${qhead(s)}<div class="opts ${s.t==='pic'?'g2':''}${s.intro?' intro':''}">${s.opts.map(o=>s.t==='pic'?`<button class="opt pic" data-v="${o[0]}"><img src="${o[2]}" alt=""><span>${o[1]}</span><span class="shine"></span></button>`:`<button class="opt" data-v="${o[0]}"><span class="e">${o[2]}</span><span>${o[1]}${o[3]?`<small>${o[3]}</small>`:''}</span><span class="shine"></span></button>`).join('')}</div>${s.intro?`<div class="intro-trust"><span>⏱️ 2 minutos</span><span>🎯 ${QN} perguntas</span><span>🪙 até ${brl(TOTAL)} em crédito</span></div>`:''}</section>`;
+ else if(s.t==='one'||s.t==='pic')h=`<section class="scr on">${qhead(s)}<div class="opts ${s.t==='pic'?'g2':''}${s.intro?' intro':''}">${s.opts.map(o=>s.t==='pic'?`<button class="opt pic" data-v="${o[0]}"><img src="${o[2]}" alt=""><span>${o[1]}</span><span class="shine"></span></button>`:`<button class="opt" data-v="${o[0]}"><span class="e">${o[2]}</span><span>${o[1]}${o[3]?`<small>${o[3]}</small>`:''}</span><span class="shine"></span></button>`).join('')}</div>${s.intro?`<div class="intro-trust"><span>⏱️ 2 minutos</span><span>🎯 ${QN} perguntas</span><span>🎁 3 presentes grátis</span></div>`:''}</section>`;
  else if(s.t==='multi')h=`<section class="scr on">${qhead(s)}<div class="opts">${s.opts.map(o=>`<button class="opt chk ${(A[s.id]||[]).includes(o[0])?'sel':''}" data-v="${o[0]}"><span class="e">${o[2]}</span><span>${o[1]}</span><span class="shine"></span></button>`).join('')}</div><button class="btn" id="ok" ${(A[s.id]||[]).length?'':'disabled'}>Continuar</button></section>`;
  else if(s.t==='inter')h=vInter(s.kind);
  else if(s.t==='load')h=vLoad();
  else if(s.t==='res')h=vRes();
- main.innerHTML=h;bind(s);preload();mlog('view',s.id,idx);stepIn(s.id,idx);
+ main.innerHTML=h;bind(s);preload();mlog('view',s.id,idx);stepIn(s.id,idx);if(['input','one','multi','pic','inter'].includes(s.t))giftCheck();
 }
 function bind(s){
  if(s.t==='intro'){$('#start').onclick=e=>{sfx.tap();window.__musicOn=1;music(true);track('QuizStart',{},true);next()}}
@@ -432,7 +460,7 @@ function vInter(k){
   <button class="btn blue" id="ok">Continuar o teste →</button></section>`}
 function vLoad(){return `<section class="scr on"><div class="cap">[ SISTEMA ]</div><h2>Forjando o seu plano</h2>
  <div class="scan"><img class="scimg" src="/quiz/img/cls-${profile().cls}${fem()?'-f':''}.webp" alt=""><div class="ring"></div><div class="ring r2"></div><div class="pct" id="pct">0%</div></div><p class="sub" style="margin-top:4px">Classe sendo forjada para <b>${nm()}</b>…</p>
- <div class="steps" id="lsteps">${['Lendo suas respostas','Calculando seus atributos','Definindo sua classe de herói','Escolhendo o seu Mestre','Montando a ficha de treino','Convertendo moedas em crédito'].map(t=>`<div><i></i>${t}</div>`).join('')}</div></section>`}
+ <div class="steps" id="lsteps">${['Lendo suas respostas','Calculando seus atributos','Definindo sua classe de herói','Escolhendo o seu Mestre','Montando a ficha de treino','Preparando seu presente: Treino do Dia 1','Convertendo moedas em crédito'].map(t=>`<div><i></i>${t}</div>`).join('')}</div></section>`}
 function runLoad(){const st=[...document.querySelectorAll('#lsteps div')];let p=0;const T=4200,t0=performance.now();
  const tk=now=>{if(!$('#pct'))return;p=Math.min(100,Math.round((now-t0)/T*100));$('#pct').textContent=p+'%';const k=Math.floor(p/100*st.length);st.forEach((d,i)=>{d.classList.toggle('on',i<=k);if(i<k&&!d.classList.contains('ok')){d.classList.add('ok');d.querySelector('i').textContent='✓';sfx.tap()}});
   if(p<100)requestAnimationFrame(tk);else{st.forEach(d=>{d.classList.add('ok','on');d.querySelector('i').textContent='✓'});setTimeout(()=>go(idx+1),500)}};requestAnimationFrame(tk)}
@@ -446,6 +474,15 @@ function profile(){
  const nv={zero:0,parado:1,inic:2,inter:3}[A.nivel]||0;
  const FOR=Math.min(40,8+nv*5+(fx>=20?8:fx>=8?4:0)),AGI=Math.min(40,10+(A.local!=='acad'?6:2)+nv*3),RES=Math.min(40,8+nv*4+({'2':0,'3':2,'4':4,'5':6}[A.dias]||0)),DIS=Math.max(6,22-({'0':0,'1':4,'3':8,'9':12}[A.paradas]||0));
  return {cls,C,ficha,rank,FOR,AGI,RES,DIS,face:'/quiz/img/cls-'+cls+(fem()?'-f':'')+'.webp'}}
+/* presente: Treino do Dia 1 (grátis, entregue aqui mesmo, sem precisar comprar) */
+function treino1(p){const nv={zero:0,parado:1,inic:2,inter:3}[A.nivel]||0,fx=+A.flex||0,base=nv>=2,glu=A.obj==='glu';
+ const r=(a,b)=>base?b:a;const flex=fx<8?'Flexão com joelho no chão':'Flexão';
+ const T={monge:[['Agachamento livre',r('3 × 12','4 × 15')],[flex,r('3 × 8','4 × 12')],['Afundo alternado',r('3 × 8 cada perna','3 × 12 cada perna')],[glu?'Elevação pélvica no chão':'Mergulho no banco ou cadeira',glu?r('3 × 15','4 × 20'):r('3 × 8','3 × 12')],['Prancha',r('3 × 20 s','3 × 40 s')],['Polichinelo',r('2 × 30 s','3 × 45 s')]],
+  guerreiro:[['Leg press',r('3 × 12','4 × 12')],['Supino reto com halteres',r('3 × 10','4 × 10')],['Puxada alta',r('3 × 12','4 × 10')],[glu?'Elevação pélvica':'Desenvolvimento com halteres',glu?r('3 × 12','4 × 12'):r('3 × 10','3 × 12')],['Remada baixa',r('3 × 12','3 × 12')],['Prancha',r('3 × 20 s','3 × 40 s')]],
+  paladino:[['Agachamento com halter (goblet)',r('3 × 12','4 × 12')],[flex,r('3 × 8','4 × 12')],['Puxada alta',r('3 × 10','4 × 10')],['Afundo alternado',r('3 × 8 cada perna','3 × 12 cada perna')],[glu?'Elevação pélvica':'Desenvolvimento com halteres',r('3 × 10','3 × 12')],['Prancha',r('3 × 20 s','3 × 40 s')]]}[p.cls];
+ return `<div class="gift" id="gift"><div class="gh">🎁 SEU PRESENTE · TREINO DO DIA 1<span>Montado pelo Sistema com as suas respostas. É seu, grátis, mesmo sem comprar nada.</span></div>
+ <ol><li><b>Aquecimento</b><small>5 min</small> · polichinelo leve e giro de braços e quadril</li>${T.map(e=>`<li><b>${e[0]}</b><small>${e[1]}</small></li>`).join('')}</ol>
+ <div class="gn">Descanse <b>60 a 90 s</b> entre as séries. 📸 Tire um print e faça hoje.<br>No app, ${p.C[1]} libera o <b>Dia 2 em diante</b>, conta o XP de cada série e ajusta a carga conforme você evolui.</div></div>`}
 function vRes(){const p=profile();const probs=A.prob||[];
  const M={motiv:['Perde a motivação','Missões diárias, XP e chefes semanais te puxam de volta todo dia'],saber:['Não sabe montar o treino',p.C[1]+' entrega o treino do dia pronto: séries, repetições e carga'],result:['Não vê resultado','Planilha de cargas e progressão automática: você vê a evolução em números'],tempo:['Falta de tempo','Treinos de '+(A.tempo==='20'?'20':A.tempo==='40'?'30 a 45':'60')+' minutos, '+(A.dias||3)+'x por semana, encaixados na sua rotina'],comida:['Não sabe o que comer','Taverna e Alquimia: receitas e cálculo de proteína e água pro seu corpo'],vergonha:['Insegurança de começar','Tudo no seu celular, no seu ritmo, começando do nível certo pra você']};
  const days=A.dias||'3';
@@ -456,6 +493,7 @@ function vRes(){const p=profile();const probs=A.prob||[];
   <div class="attrs">${[['FOR',p.FOR],['AGI',p.AGI],['RES',p.RES],['DIS',p.DIS]].map(([k,v])=>`<div class="attr"><span>${k}</span><div class="bar"><i data-w="${v/50*100}"></i></div><em>${v}</em></div>`).join('')}
   <div class="attr"><span style="color:var(--green)">META</span><div class="bar"><i class="p" data-w="92"></i></div><em class="up">30d</em></div></div></div>
  <div class="plan"><div><small>SEU MESTRE</small><b>${p.C[1]}</b></div><div><small>FICHA DE TREINO</small><b>${p.ficha}</b></div><div><small>FREQUÊNCIA</small><b>${days==='5'?'5+':days}x por semana</b></div><div><small>ESTILO</small><b>${p.C[2]}</b></div></div>
+ ${treino1(p)}
  ${probs.length?`<div class="sec-h">SEUS INIMIGOS, DERROTADOS</div><div class="mirror">${probs.map(k=>M[k]?`<div><span class="x">✓</span><span><b>${M[k][0]}:</b> ${M[k][1]}</span></div>`:'').join('')}</div>`:''}
  <div class="sec-h" style="margin-top:22px">VEJA O APP POR DENTRO</div>
  <p class="sub" style="font-size:14.5px">É assim que fica o treino de ${nm()}: cada série vira XP, você sobe de nível e derrota chefes.</p>
@@ -527,7 +565,7 @@ function vRes(){const p=profile();const probs=A.prob||[];
  <p class="foot">Forja do Herói · Treino RPG</p>
 </section>`}
 function secTrack(){try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mlog('sec','res',idx,e.target.dataset.sec);io.unobserve(e.target)}}),{threshold:.35});
- [['.sheet','ficha'],['.mirror','inimigos'],['.phone','video'],['.dep','depoimentos'],['.offer2','recruta'],['#offer','elite'],['.combo','combo'],['#offer .calc','preco'],['#buy','botao_elite']].forEach(([q,n])=>{const el=document.querySelector(q);if(el){el.dataset.sec=n;io.observe(el)}})}catch(e){}}
+ [['.sheet','ficha'],['#gift','presente'],['.mirror','inimigos'],['.phone','video'],['.dep','depoimentos'],['.offer2','recruta'],['#offer','elite'],['.combo','combo'],['#offer .calc','preco'],['#buy','botao_elite']].forEach(([q,n])=>{const el=document.querySelector(q);if(el){el.dataset.sec=n;io.observe(el)}})}catch(e){}}
 function runRes(){const p=profile();
  secTrack();track('ViewContent',{content_name:'Quiz Elite',value:FINAL,currency:'BRL'});track('QuizComplete',{classe:p.cls,ficha:p.ficha},true);
  setTimeout(()=>document.querySelectorAll('.attr .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),200);
