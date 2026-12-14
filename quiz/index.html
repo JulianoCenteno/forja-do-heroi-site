@@ -307,7 +307,7 @@ const CHECKOUT_C='https://appdigitalhub.com.br/c/F700923A';
  A = preços atuais (Recruta 9,90 · pop-up 18,90). B = Básico 4,99 · pop-up 14,90 · Elite 29,90 igual.
  B usa checkouts próprios pra separar as vendas no painel. Enquanto os códigos de B estiverem vazios, todo mundo fica no A.
  Forçar pra conferir: ?ab=a ou ?ab=b */
-const AB_B={elite:'',recruta:'',pop:'',combo:''}; // códigos Digital Hub da variante B
+const AB_B={elite:'A7C3B2BC',recruta:'5D6198FF',pop:'5AA73F07',combo:'B434B34B'}; // códigos Digital Hub da variante B
 const AB_ON=!!(AB_B.elite&&AB_B.recruta&&AB_B.pop);
 window.FH_AB=(()=>{const f=(new URLSearchParams(location.search).get('ab')||'').toLowerCase();if(f==='a'||f==='b')return f;if(!AB_ON)return null;
  try{let v=localStorage.getItem('fh_ab_preco');if(v!=='a'&&v!=='b'){v=Math.random()<.5?'a':'b';localStorage.setItem('fh_ab_preco',v)}return v}catch(e){return Math.random()<.5?'a':'b'}})();
