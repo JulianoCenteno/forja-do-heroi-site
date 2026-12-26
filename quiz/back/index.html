@@ -111,9 +111,9 @@ p b{color:#fff}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   // nome salvo pelo quiz
   try{var st=JSON.parse(sessionStorage.getItem('fh_quiz')||'null');if(st&&st.A&&st.A.nome){document.getElementById('nm').innerHTML=esc(st.A.nome.split(' ')[0])}}catch(e){}
-  // links com UTMs
-  document.querySelectorAll('.buy').forEach(function(a){a.href=withQs(a.href);a.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{value:18.9,currency:'BRL',content_name:'Quiz Back Redirect'})}catch(e){}mlog('checkout','elite_back_18_90')})});
-  var no=document.getElementById('no');no.href=withQs(no.href);no.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{value:9.9,currency:'BRL',content_name:'Quiz Back Recruta'})}catch(e){}mlog('checkout','recruta_back_9_90')});
+  // links com UTMs. O InitiateCheckout sai pelo tracker.js; o fbq daqui é só reserva se ele não carregar (evita contar em dobro)
+  document.querySelectorAll('.buy').forEach(function(a){a.href=withQs(a.href);a.addEventListener('click',function(){try{if(!window.Rastreio)fbq('track','InitiateCheckout',{value:18.9,currency:'BRL',content_name:'Quiz Back Redirect'})}catch(e){}mlog('checkout','elite_back_18_90')})});
+  var no=document.getElementById('no');no.href=withQs(no.href);no.addEventListener('click',function(){try{if(!window.Rastreio)fbq('track','InitiateCheckout',{value:9.9,currency:'BRL',content_name:'Quiz Back Recruta'})}catch(e){}mlog('checkout','recruta_back_9_90')});
   mlog('view','back_aberto');
   // timer de 10 min (mantém entre recarregamentos)
   var end;try{end=+sessionStorage.getItem('fh_back_end');if(!end||end<Date.now()){end=Date.now()+600000;sessionStorage.setItem('fh_back_end',end)}}catch(e){end=Date.now()+600000}
