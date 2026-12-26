@@ -43,7 +43,10 @@ h1 em{display:block;font-style:italic;font-size:44px;background:linear-gradient(
 .buy{display:block;text-align:center;padding:14px;border-radius:14px;border:1.5px solid #ffd34d;background:rgba(255,200,60,.1);color:#ffd34d;font-weight:800;font-size:16px;text-decoration:none}
 .buy small{display:block;color:#c7d4f0;font-weight:600;font-size:13px;margin-top:2px}
 .foot{text-align:center;color:#6f82a8;font-size:12px;margin-top:22px}
-</style></head><body>
+</style>
+<!-- Digital Hub Tracker: leva UTMs ao checkout e manda a finalização uma vez só (o checkout não repete) -->
+<script src="https://tracker.appdigitalhub.com.br/tracker.js" async data-endpoint="https://tracker.appdigitalhub.com.br" data-checkout="appdigitalhub.com.br/c/"></script>
+</head><body>
 <div class="w">
   <div class="ban"><img src="https://lpdicrpetxqnoxceozfa.supabase.co/storage/v1/object/public/fh/art/guilda/ban.webp" alt="Heróis do Forja do Herói"></div>
   <span class="pill">🎁 UM PRESENTE ANTES DE VOCÊ IR</span>
@@ -85,7 +88,7 @@ h1 em{display:block;font-style:italic;font-size:44px;background:linear-gradient(
   var keep=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','afi'];var b=new URLSearchParams();keep.forEach(function(k){if(q.get(k))b.set(k,q.get(k))});
   try{var af=localStorage.getItem('fh_afi');if(af&&!b.get('afi'))b.set('afi',af)}catch(_){}
   var buy=document.getElementById('buy');var s=b.toString();if(s)buy.href+='?'+s;
-  buy.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{value:18.9,currency:'BRL',content_name:'Saída checkout · oferta 18,90'})}catch(_){}});
+  buy.addEventListener('click',function(){try{if(!window.Rastreio)fbq('track','InitiateCheckout',{value:18.9,currency:'BRL',content_name:'Saída checkout · oferta 18,90'})}catch(_){}});
 })();
 </script>
 </body></html>
