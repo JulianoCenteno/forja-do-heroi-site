@@ -283,6 +283,8 @@ const $=s=>document.querySelector(s);
 const brl=v=>v.toFixed(2).replace('.',',')+' €';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const track=(e,p,custom)=>{try{custom?fbq('trackCustom',e,p||{}):fbq('track',e,p||{})}catch(_){}};
+// o tracker.js já envia o InitiateCheckout no clique do checkout; este é só reserva se ele não carregar (evita contar em dobro)
+const icReserva=p=>{if(!window.Rastreio)track('InitiateCheckout',p)};
 const withQs=u=>{try{const q=location.search;if(!q)return u;const x=new URL(u);new URLSearchParams(q).forEach((v,k)=>{if(!x.searchParams.has(k))x.searchParams.set(k,v)});return x.toString()}catch(e){return u}};
 /* ---------- métricas do funil (Supabase) ---------- */
 const MK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxwZGljcnBldHhxbm94Y2VvemZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4NDIxNDEsImV4cCI6MjEwOTQxODE0MX0.aUhV98QVe4ju8aklOErBYMX_6VbYejVQpvd-cR_RoAs';
@@ -525,7 +527,7 @@ function runRes(){const p=profile();
  secTrack();track('ViewContent',{content_name:'Quiz Elite',value:FINAL,currency:'EUR'});track('QuizComplete',{classe:p.cls,ficha:p.ficha},true);
  setTimeout(()=>document.querySelectorAll('.attr .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),200);
  sfx.win();confetti(innerWidth/2,innerHeight*.3,90,['#ffd34d','#4fd2ff','#ffffff','#ff6a7a','#5dffa0']);
- const url=withQs(CHECKOUT);const ur=withQs(CHECKOUT_R);const uc=withQs(CHECKOUT_C);const bc=$('#buyC');if(bc){bc.href=uc;bc.onclick=()=>{track('InitiateCheckout',{value:39.9,currency:'EUR',content_name:'Quiz Pacote Lendário'});mlog('checkout','res',idx,'combo_39_90')}}$('#buyR').href=ur;$('#buyR').onclick=e=>{e.preventDefault();if(document.querySelector('.pm'))return;try{popRecruta(p,ur)}catch(err){location.href=ur}};['#buy','#buy2','#stickyBtn'].forEach(s=>{const a=$(s);a.href=url;a.onclick=()=>{track('InitiateCheckout',{value:FINAL,currency:'EUR',content_name:'Quiz Elite'});mlog('checkout','res',idx,'elite_16_90_eur')}});
+ const url=withQs(CHECKOUT);const ur=withQs(CHECKOUT_R);const uc=withQs(CHECKOUT_C);const bc=$('#buyC');if(bc){bc.href=uc;bc.onclick=()=>{track('InitiateCheckout',{value:39.9,currency:'EUR',content_name:'Quiz Pacote Lendário'});mlog('checkout','res',idx,'combo_39_90')}}$('#buyR').onclick=e=>{e.preventDefault();if(document.querySelector('.pm'))return;try{popRecruta(p,ur)}catch(err){location.href=ur}};['#buy','#buy2','#stickyBtn'].forEach(s=>{const a=$(s);a.href=url;a.onclick=()=>{icReserva({value:FINAL,currency:'EUR',content_name:'Quiz Elite'});mlog('checkout','res',idx,'elite_16_90_eur')}});
  // vídeo do app: toca só quando aparece na tela
  const dv=$('#demo');if(dv){const vo=new IntersectionObserver(es=>{if(es[0].isIntersecting){dv.preload='auto';dv.play().catch(()=>{})}else dv.pause()},{threshold:.35});vo.observe(dv)}
  // contagem das moedas quando a oferta aparece
@@ -560,8 +562,8 @@ function popRecruta(p,ur){track('RecrutaPopup',{},true);mlog('popup','res',idx,'
  document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));confetti(innerWidth/2,innerHeight*.35,40,['#ffd34d','#ff6a7a','#fff']);
  const close=()=>{m.classList.remove('on');setTimeout(()=>m.remove(),250)};
  m.querySelector('.pm-x').onclick=close;m.onclick=e=>{if(e.target===m)close()};
- m.querySelector('#pmYes').onclick=()=>{track('InitiateCheckout',{value:10.9,currency:'EUR',content_name:'Quiz Pop-up Elite'});mlog('checkout','res',idx,'elite_popup_10_90_eur')};
- m.querySelector('#pmNo').onclick=()=>{track('InitiateCheckout',{value:5.9,currency:'EUR',content_name:'Quiz Recruta'});mlog('checkout','res',idx,'recruta_5_90_eur')};
+ m.querySelector('#pmYes').onclick=()=>{icReserva({value:10.9,currency:'EUR',content_name:'Quiz Pop-up Elite'});mlog('checkout','res',idx,'elite_popup_10_90_eur')};
+ m.querySelector('#pmNo').onclick=()=>{icReserva({value:5.9,currency:'EUR',content_name:'Quiz Recruta'});mlog('checkout','res',idx,'recruta_5_90_eur')};
 }
 
 /* ---------- início (retoma se recarregar) ---------- */
